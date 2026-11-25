@@ -321,13 +321,15 @@ class PublicController extends Controller
 
         // Try to send mail (silently no-op if mail driver is `log`)
         try {
+            $recipient = env('CONTACT_RECIPIENT_EMAIL', env('MAIL_FROM_ADDRESS', 'info@gigartrading.com'));
+
             Mail::raw(
                 "New contact message from {$data['name']} ({$data['email']})\n\n"
                 . "Phone: " . ($data['phone'] ?? 'n/a') . "\n"
                 . "Subject: " . ($data['subject'] ?? 'n/a') . "\n\n"
                 . $data['message'],
-                function ($m) use ($data) {
-                    $m->to('info@gigartrading.com')
+                function ($m) use ($data, $recipient) {
+                    $m->to($recipient)
                         ->subject('New website enquiry: ' . ($data['subject'] ?? 'Contact'))
                         ->replyTo($data['email'], $data['name']);
                 }
@@ -340,10 +342,7 @@ class PublicController extends Controller
     }
 
     /**
-     * Newsletter signup — logs the email so the admin can manually add it
-     * to their mailing list. (No DB table for now — keeps the schema simple.
-     * The admin can grep storage/logs/laravel.log for 'Newsletter signup'
-     * entries, or wire this up to Mailchimp / a subscribers table later.)
+     * Newsletter signup — persists to subscribers table and emails the team.
      */
     public function newsletter(Request $request)
     {
@@ -351,9 +350,20 @@ class PublicController extends Controller
             'email' => ['required', 'email', 'max:200'],
         ]);
 
+        $normalizedEmail = strtolower(trim($data['email']));
+
+        // Persist subscriber record
+        \App\Models\Subscriber::firstOrCreate(
+            ['email' => $normalizedEmail],
+            [
+                'status'     => 'active',
+                'ip_address' => $request->ip(),
+            ]
+        );
+
         // SAST FIX (CWE-532): Don't log the actual email address —
         // log a truncated/hashed version to avoid storing PII in logs.
-        logger()->info('Newsletter signup', ['email_hash' => sha1($data['email'])]);
+        logger()->info('Newsletter signup', ['email_hash' => sha1($normalizedEmail)]);
 
         try {
             Mail::raw(

@@ -49,35 +49,67 @@ const FALLBACK_SLIDES = [
 ]
 
 const STATS = [
-  { v: '39+',  label: 'Years in business' },
+  { v: '20+', label: 'Years in business' },
   { v: '500+', label: 'Workshops equipped' },
-  { v: '12',   label: 'Global brand partners' },
+  { v: '12', label: 'Global brand partners' },
   { v: '24/7', label: 'After-sales support' },
 ]
 
+// Reads cached active slides so the carousel renders the user's real slide
+// immediately on page load/refresh without flashing old fallback images.
+const getInitialSlides = () => {
+  try {
+    const raw = localStorage.getItem('gigar_carousel_slides')
+    if (raw) {
+      const parsed = JSON.parse(raw)
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed
+    }
+  } catch {}
+  return []
+}
+
 export default function HeroCarousel() {
-  const [slides, setSlides]     = useState(FALLBACK_SLIDES)
-  const [index, setIndex]       = useState(0)
-  const [paused, setPaused]     = useState(false)
+  const [slides, setSlides] = useState(getInitialSlides)
+  const [loading, setLoading] = useState(() => getInitialSlides().length === 0)
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
   const [direction, setDirection] = useState(1)
   const videoRef = useRef(null)
 
   useEffect(() => {
     publicApi.carousel()
       .then(({ data }) => {
-        if (Array.isArray(data) && data.length > 0) setSlides(data)
+        if (Array.isArray(data) && data.length > 0) {
+          setSlides(data)
+          try {
+            localStorage.setItem('gigar_carousel_slides', JSON.stringify(data))
+          } catch {}
+        } else {
+          setSlides([])
+          try {
+            localStorage.removeItem('gigar_carousel_slides')
+          } catch {}
+        }
       })
-      .catch(() => setSlides(FALLBACK_SLIDES))
+      .catch(() => {
+        // Only use fallback if completely offline and nothing cached
+        setSlides((prev) => (prev && prev.length > 0 ? prev : FALLBACK_SLIDES))
+      })
+      .finally(() => setLoading(false))
   }, [])
 
   // Pause/play the active background video in sync with the carousel pause
   // state (so hovering the carousel pauses the video too, not just the auto-
-  // advance).
+  // advance). Ensures muted is explicitly enforced in DOM to satisfy autoplay policies.
   useEffect(() => {
     const v = videoRef.current
     if (!v) return
-    if (paused) v.pause()
-    else v.play().catch(() => {/* autoplay may be blocked; ignore */})
+    v.muted = true
+    if (paused) {
+      v.pause()
+    } else {
+      v.play().catch(() => {/* autoplay may be blocked; ignore */ })
+    }
   }, [paused, index])
 
   const total = slides.length
@@ -102,6 +134,28 @@ export default function HeroCarousel() {
     const t = setInterval(goNext, AUTOPLAY_MS)
     return () => clearInterval(t)
   }, [paused, total, goNext])
+
+  // If waiting for the initial network response and no cached slides exist,
+  // show a clean ambient placeholder instead of flashing old inactive slides.
+  if (loading && slides.length === 0) {
+    return (
+      <section className="relative isolate overflow-hidden bg-gigar-navy text-white">
+        <div className="relative h-[78vh] min-h-[600px] w-full flex items-center">
+          <div className="container-page">
+            <div className="max-w-3xl space-y-5">
+              <div className="h-6 w-36 rounded-full bg-white/10 animate-pulse" />
+              <div className="h-14 w-3/4 rounded-2xl bg-white/10 animate-pulse" />
+              <div className="h-6 w-1/2 rounded-xl bg-white/10 animate-pulse" />
+              <div className="mt-8 flex gap-4">
+                <div className="h-12 w-36 rounded-full bg-white/10 animate-pulse" />
+                <div className="h-12 w-36 rounded-full bg-white/10 animate-pulse" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   const current = slides[index] || FALLBACK_SLIDES[0]
 
@@ -130,14 +184,27 @@ export default function HeroCarousel() {
                 ref lets us pause/play in sync with the carousel pause state. */}
             {current.video_url ? (
               <video
-                ref={videoRef}
+                ref={(el) => {
+                  videoRef.current = el
+                  if (el) {
+                    el.muted = true
+                    el.defaultMuted = true
+                  }
+                }}
+                src={current.video_url}
                 className="h-full w-full object-cover"
                 autoPlay
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="auto"
                 poster={current.image_url || current.video_poster}
+                onLoadedData={(e) => {
+                  if (!paused) {
+                    e.currentTarget.muted = true
+                    e.currentTarget.play().catch(() => { })
+                  }
+                }}
               >
                 <source src={current.video_url} type="video/mp4" />
               </video>

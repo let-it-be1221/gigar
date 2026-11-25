@@ -43,7 +43,7 @@ const CAPACITY_ROWS = [
 
 export default function SpecsCard() {
   return (
-    <section className="py-20 lg:py-28">
+    <section className="border-y border-gigar-navy/5 bg-gigar-mist/60 py-20 lg:py-28">
       <div className="container-page">
         <AnimatedSection className="mx-auto mb-14 max-w-3xl text-center">
           <span className="section-eyebrow">

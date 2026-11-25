@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\CarouselController;
 use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\PostController;
 use App\Http\Controllers\Api\PublicController;
+use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -42,8 +43,10 @@ Route::prefix('public')->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::prefix('auth')->group(function () {
-    // SAST FIX (CWE-770): Limit login attempts to 5 per minute per IP
+    // SAST FIX (CWE-770): Limit login & reset attempts to 5 per minute per IP
     Route::post('login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+    Route::post('forgot-password', [AuthController::class, 'forgotPassword'])->middleware('throttle:5,1');
+    Route::post('reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:5,1');
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('logout', [AuthController::class, 'logout']);
         Route::get('me', [AuthController::class, 'me']);
@@ -83,6 +86,14 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     Route::post('/media', [PostController::class, 'uploadMedia']);
     Route::delete('/media/{path?}', [PostController::class, 'deleteMedia'])
         ->where('path', '.*');
+
+    // Users Management
+    Route::get('/users', [UserController::class, 'index']);
+    Route::post('/users', [UserController::class, 'store']);
+    Route::get('/users/{id}', [UserController::class, 'show']);
+    Route::put('/users/{id}', [UserController::class, 'update']);
+    Route::delete('/users/{id}', [UserController::class, 'destroy']);
+    Route::post('/users/{id}/ban', [UserController::class, 'toggleBan']);
 
     // Dashboard
     Route::get('/dashboard', [PostController::class, 'dashboard']);

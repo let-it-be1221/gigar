@@ -79,6 +79,12 @@ export default function Navbar() {
               <li key={item.to}>
                 <NavLink
                   to={item.to}
+                  onClick={() => {
+                    window.scrollTo(0, 0)
+                    if (item.to === '/services') {
+                      window.dispatchEvent(new CustomEvent('gigar:reset-services'))
+                    }
+                  }}
                   className={({ isActive }) =>
                     `relative flex flex-col items-center justify-center gap-1 rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
                       isActive ? 'text-gigar-redHover' : 'text-white hover:text-gigar-redHover'
@@ -149,6 +155,12 @@ export default function Navbar() {
                   <motion.li key={item.to} initial={{ x: -16, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: i * 0.05 }}>
                     <NavLink
                       to={item.to}
+                      onClick={() => {
+                        window.scrollTo(0, 0)
+                        if (item.to === '/services') {
+                          window.dispatchEvent(new CustomEvent('gigar:reset-services'))
+                        }
+                      }}
                       className={({ isActive }) =>
                         `flex items-center gap-3 rounded-lg px-3 py-3 text-base font-semibold ${
                           isActive ? 'bg-gigar-redHover/10 text-gigar-redHover' : 'text-gigar-navy hover:bg-gigar-navy/5 hover:text-gigar-redHover'

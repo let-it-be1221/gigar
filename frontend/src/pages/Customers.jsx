@@ -179,9 +179,9 @@ const SECTOR_TABS = [
 
 export default function Customers() {
   const [customers, setCustomers] = useState([])
-  const [stats, setStats]         = useState({})
-  const [loading, setLoading]     = useState(true)
-  const [total, setTotal]         = useState(0)
+  const [stats, setStats] = useState({})
+  const [loading, setLoading] = useState(true)
+  const [total, setTotal] = useState(0)
   const [activeTab, setActiveTab] = useState('all')
 
   useEffect(() => {
@@ -238,7 +238,7 @@ export default function Customers() {
             {[
               { v: `${totals.clients || 200}+`, l: 'Active customers', icon: FiUsers },
               { v: `${(totals.units || 5200).toLocaleString()}+`, l: 'Units installed', icon: FiTrendingUp },
-              { v: '39+', l: 'Years of trust', icon: FiAward },
+              { v: '20+', l: 'Years of trust', icon: FiAward },
               { v: '6', l: 'Sectors served', icon: FiCheckCircle },
             ].map((s, i) => (
               <motion.div
@@ -268,11 +268,10 @@ export default function Customers() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex flex-shrink-0 items-center rounded-full px-5 py-3 text-sm font-extrabold transition ${
-                    isActive
+                  className={`flex flex-shrink-0 items-center rounded-full px-5 py-3 text-sm font-extrabold transition ${isActive
                       ? 'bg-gigar-red text-white shadow-gigar-glow'
                       : 'bg-gigar-navy/5 text-gigar-navy hover:bg-gigar-navy/10'
-                  }`}
+                    }`}
                 >
                   <span className="whitespace-nowrap">{tab.short}</span>
                 </button>
@@ -320,8 +319,8 @@ export default function Customers() {
               {(() => {
                 const allSegments = activeTab === 'all'
                   ? SECTOR_TABS.filter(t => t.id !== 'all').flatMap(t =>
-                      t.segments.map(s => ({ ...s, sectorTitle: t.title }))
-                    )
+                    t.segments.map(s => ({ ...s, sectorTitle: t.title }))
+                  )
                   : (activeSector.segments || [])
 
                 if (allSegments.length === 0) return null

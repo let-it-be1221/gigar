@@ -16,6 +16,7 @@ export default {
         gigar: {
           red:       '#A8A492',  // was #475569 (slate-600) — now warm beige-grey (primary)
           redDark:   '#8E8A77',  // was #334155 (slate-700) — darker beige-grey (hover)
+          graphite:  '#686D76',  // navbar & footer slate/graphite tone (#686D76)
           navy:      '#3D3A33',  // was #1e293b (slate-800) — warm dark (body text, dark sections)
           navyDark:  '#2A2823',  // was #0f172a (slate-900) — deeper warm dark (hero overlays)
           ink:       '#0b0f1c',

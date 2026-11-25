@@ -136,14 +136,79 @@ export default function Contact() {
       {/* Map */}
       <section className="bg-gigar-mist py-12">
         <div className="container-page">
-          <div className="overflow-hidden rounded-2xl border border-gigar-navy/10 shadow-gigar-soft">
+          <div className="relative overflow-hidden rounded-2xl border border-gigar-navy/10 shadow-gigar-soft">
             <iframe
               title="Gigar Trading location"
-              src="https://www.google.com/maps?q=Addis%20Ababa%2C%20Ledeta%20St&output=embed"
-              className="h-[400px] w-full"
+              src="https://maps.google.com/maps?q=9.01235,38.74415&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              className="h-[440px] w-full"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
+
+            {/* Red Location Pointer on the Map */}
+            <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 flex -translate-x-1/2 -translate-y-full flex-col items-center">
+              {/* Red Location Pill */}
+              <div className="mb-1.5 flex items-center gap-1.5 rounded-full bg-gigar-red px-3 py-1 text-xs font-black text-white shadow-xl ring-2 ring-white">
+                <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
+                <span>Gigar Trading</span>
+              </div>
+
+              {/* Red Teardrop Map Pointer */}
+              <div className="relative flex flex-col items-center">
+                {/* Red pulsing beacon ring */}
+                <span className="absolute bottom-1 h-8 w-8 rounded-full bg-gigar-red/40 animate-ping" />
+
+                {/* Classic Red Map Pin SVG */}
+                <svg
+                  viewBox="0 0 32 44"
+                  className="h-14 w-auto drop-shadow-2xl transition-transform hover:scale-110"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M16 0C7.163 0 0 7.163 0 16c0 11.8 16 28 16 28s16-16.2 16-28C32 7.163 24.837 0 16 0z"
+                    fill="#DC2626"
+                  />
+                  <path
+                    d="M16 1C7.716 1 1 7.716 1 16c0 11 15 26.5 15 26.5S31 27 31 16C31 7.716 24.284 1 16 1z"
+                    stroke="#991B1B"
+                    strokeWidth="1.5"
+                  />
+                  <circle cx="16" cy="15" r="5.5" fill="#FFFFFF" />
+                  <circle cx="16" cy="15" r="2.5" fill="#DC2626" />
+                </svg>
+
+                {/* Ground shadow beneath the needle tip */}
+                <div className="-mt-1 h-2 w-7 rounded-full bg-black/40 blur-[2px]" />
+              </div>
+            </div>
+
+            {/* Floating Top-Left Card with Red Location Icon & Info */}
+            <div className="absolute left-4 top-4 z-20 flex max-w-[calc(100%-2rem)] items-center gap-3 rounded-2xl border border-gigar-navy/10 bg-white/95 p-3 shadow-xl backdrop-blur-md sm:left-6 sm:top-6 sm:px-4 sm:py-3">
+              <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-gigar-red text-white shadow-gigar-glow">
+                <FiMapPin className="h-6 w-6 text-white" />
+              </div>
+              <div className="min-w-0 pr-1">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-gigar-red">
+                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-gigar-red animate-pulse" />
+                  Headquarters & Technical Center
+                </div>
+                <div className="truncate text-sm font-extrabold text-gigar-navy sm:text-base">
+                  Gigar Trading
+                </div>
+                <div className="truncate text-xs text-gigar-navy/70">
+                  Ledeta St, Addis Ababa, Ethiopia
+                </div>
+              </div>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Ledeta+St%2C+Addis+Ababa%2C+Ethiopia"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden items-center gap-1.5 rounded-xl bg-gigar-navy px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-gigar-red md:inline-flex"
+              >
+                Get Directions
+              </a>
+            </div>
           </div>
         </div>
       </section>

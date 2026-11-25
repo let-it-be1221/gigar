@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="200" height="120">
+  <rect width="200" height="120" rx="16" fill="#1e1b4b"/>
+  <!-- Skyline Building icon -->
+  <rect x="76" y="38" width="14" height="28" fill="#a5b4fc" rx="1"/>
+  <rect x="93" y="24" width="14" height="42" fill="#c7d2fe" rx="1"/>
+  <rect x="110" y="32" width="14" height="34" fill="#818cf8" rx="1"/>
+  <text x="100" y="85" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="2">AYA</text>
+  <text x="100" y="100" font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="#a5b4fc" text-anchor="middle" letter-spacing="1.5">REAL ESTATE GROUP</text>
+</svg>

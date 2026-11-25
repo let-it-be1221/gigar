@@ -62,7 +62,9 @@ export const publicApi = {
 
 /* ----- Auth ----- */
 export const authApi = {
-  login: (email, password) => api.post('/auth/login', { email, password }),
+  login: (username, password) => api.post('/auth/login', { username, password }),
+  forgotPassword: (email) => api.post('/auth/forgot-password', { email }),
+  resetPassword: (payload) => api.post('/auth/reset-password', payload),
   logout: () => api.post('/auth/logout'),
   me: () => api.get('/auth/me'),
 }
@@ -98,4 +100,12 @@ export const adminApi = {
   updateCustomer: (id, data) => api.put(`/admin/customers/${id}`, data),
   deleteCustomer: (id) => api.delete(`/admin/customers/${id}`),
   toggleCustomerFeature: (id) => api.post(`/admin/customers/${id}/feature`),
+
+  // Users Management
+  listUsers: (params = {}) => api.get('/admin/users', { params }),
+  getUser: (id) => api.get(`/admin/users/${id}`),
+  createUser: (data) => api.post('/admin/users', data),
+  updateUser: (id, data) => api.put(`/admin/users/${id}`, data),
+  deleteUser: (id) => api.delete(`/admin/users/${id}`),
+  toggleBanUser: (id, reason) => api.post(`/admin/users/${id}/ban`, { reason }),
 }

@@ -14,9 +14,13 @@ class User extends Authenticatable
 
     protected $fillable = [
         'name',
+        'username',
         'email',
         'password',
         'role',
+        'status',
+        'banned_at',
+        'ban_reason',
         'avatar',
     ];
 
@@ -29,6 +33,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'banned_at'         => 'datetime',
             'password'          => 'hashed',
         ];
     }
@@ -39,5 +44,29 @@ class User extends Authenticatable
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
+    }
+
+    /**
+     * Staff check.
+     */
+    public function isStaff(): bool
+    {
+        return $this->role === 'staff';
+    }
+
+    /**
+     * Determine if the user has access to the management portal.
+     */
+    public function canAccessAdminPanel(): bool
+    {
+        return in_array($this->role, ['admin', 'staff'], true) && ! $this->isBanned();
+    }
+
+    /**
+     * Check if user account is banned.
+     */
+    public function isBanned(): bool
+    {
+        return $this->status === 'banned';
     }
 }

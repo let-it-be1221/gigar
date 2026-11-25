@@ -23,8 +23,11 @@ return [
         'http://localhost:3000',
         'http://127.0.0.1:5173',
         'http://127.0.0.1:3000',
-        // Production — replace with your ACTUAL Vercel domain
-        // Example: 'https://gigar-frontend.vercel.app'
+        // Production domains
+        'https://hamertecnology.com.et',
+        'https://www.hamertecnology.com.et',
+        'http://hamertecnology.com.et',
+        'http://www.hamertecnology.com.et',
         'https://gigartrading.com',
         'https://www.gigartrading.com',
     ],

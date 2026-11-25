@@ -94,8 +94,17 @@ class PostController extends Controller
      */
     public function uploadMedia(Request $request)
     {
+        // Enforce safe raster image formats and video formats (excluding SVG to prevent stored XSS via XML/scripts)
         $request->validate([
-            'file' => ['required', File::types(['image/*', 'video/*'])->max(50 * 1024)],
+            'file' => [
+                'required',
+                File::types([
+                    'image/jpeg', 'image/png', 'image/webp', 'image/gif',
+                    'video/mp4', 'video/webm', 'video/quicktime',
+                ])->max(50 * 1024),
+            ],
+        ], [
+            'file.types' => 'The uploaded file must be a JPEG, PNG, WebP, GIF, MP4, or WebM file. SVG files are not permitted for security reasons.',
         ]);
 
         $file     = $request->file('file');
@@ -117,6 +126,34 @@ class PostController extends Controller
         $path = $path ?: $request->query('path');
         if (! $path) {
             return response()->json(['message' => 'No path provided.'], 422);
+        }
+
+        // Check if file is currently referenced in posts, customers, or carousel slides
+        $force = filter_var($request->query('force', false), FILTER_VALIDATE_BOOLEAN);
+        if (! $force) {
+            $inUseByPost = Post::where('media_url', $path)
+                ->orWhere('media_poster', $path)
+                ->orWhere('media_url', 'like', "%{$path}%")
+                ->exists();
+
+            $inUseByCustomer = \App\Models\Customer::where('logo_url', $path)
+                ->orWhere('cover_image', $path)
+                ->orWhere('logo_url', 'like', "%{$path}%")
+                ->orWhere('cover_image', 'like', "%{$path}%")
+                ->exists();
+
+            $inUseByCarousel = \App\Models\CarouselSlide::where('image_url', $path)
+                ->orWhere('video_url', $path)
+                ->orWhere('video_poster', $path)
+                ->orWhere('image_url', 'like', "%{$path}%")
+                ->exists();
+
+            if ($inUseByPost || $inUseByCustomer || $inUseByCarousel) {
+                return response()->json([
+                    'message' => 'File is currently linked to content on your site (posts, customers, or carousel). To delete anyway, add force=true.',
+                    'in_use'  => true,
+                ], 422);
+            }
         }
 
         // CRITICAL FIX (CWE-22): Validate the resolved path stays within
@@ -149,6 +186,8 @@ class PostController extends Controller
     {
         $carouselCount = \App\Models\CarouselSlide::count();
         $customerCount = \App\Models\Customer::count();
+        $userCount     = \App\Models\User::count();
+        $activeUsers   = \App\Models\User::where('status', 'active')->count();
 
         return response()->json([
             'total_posts'      => Post::count(),
@@ -157,6 +196,8 @@ class PostController extends Controller
             'featured_posts'   => Post::where('is_featured', true)->count(),
             'carousel_slides'  => $carouselCount,
             'customers'        => $customerCount,
+            'total_users'      => $userCount,
+            'active_users'     => $activeUsers,
             'recent_posts'     => Post::latest()->limit(5)->get(['id', 'title', 'status', 'is_featured', 'created_at']),
         ]);
     }

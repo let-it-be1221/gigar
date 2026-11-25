@@ -46,13 +46,24 @@ class CarouselController extends Controller
         if (empty($data['media_type'])) {
             $data['media_type'] = !empty($data['video_url']) ? 'video' : 'image';
         }
-        // For an image slide, image_url is required (so there's always something
-        // to show). For a video slide, image_url is the poster (still required
-        // so users see something before the video loads).
-        if (empty($data['image_url']) && empty($data['video_poster'])) {
+
+        // For an image slide, image_url is required.
+        if ($data['media_type'] === 'image' && empty($data['image_url'])) {
             return response()->json([
-                'message' => 'Either image_url (poster) or video_poster is required so the slide shows something while loading.',
+                'message' => 'An image is required for image slides.',
             ], 422);
+        }
+
+        // For a video slide, a video is required.
+        if ($data['media_type'] === 'video' && empty($data['video_url'])) {
+            return response()->json([
+                'message' => 'A video URL or uploaded video file is required for video slides.',
+            ], 422);
+        }
+
+        // Optional poster fallback for video slides
+        if (empty($data['image_url'])) {
+            $data['image_url'] = $data['video_poster'] ?? null;
         }
         $slide = CarouselSlide::create($data);
         Cache::forget('public.home');

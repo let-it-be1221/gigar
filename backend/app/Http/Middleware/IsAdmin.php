@@ -10,9 +10,11 @@ class IsAdmin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (! $request->user() || ! $request->user()->isAdmin()) {
+        $user = $request->user();
+
+        if (! $user || ! $user->canAccessAdminPanel()) {
             return response()->json([
-                'message' => 'Forbidden. Admin access only.',
+                'message' => 'Forbidden. Admin or Staff access only.',
             ], 403);
         }
 

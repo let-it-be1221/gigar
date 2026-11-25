@@ -19,28 +19,28 @@ import { publicApi } from '../api/client'
 //       see the company story without leaving the home page) -----
 
 const ABOUT_STORY = [
-  'Gigar Trading was founded in 1985 E.C. in Addis Ababa with a simple mission: bring high-quality, reliable industrial equipment to Ethiopian businesses. What started as a small spare-parts shop on Ledeta Street has grown into one of the country\'s most respected suppliers of garage equipment, lifts, escalators, paint booths and heavy machinery.',
+  'Gigar Trading was founded in 1995 E.C. in Addis Ababa with a simple mission: bring high-quality, reliable industrial equipment to Ethiopian businesses. What started as a small spare-parts shop on Ledeta Street has grown into one of the country\'s most respected suppliers of garage equipment, lifts, escalators, paint booths and heavy machinery.',
   'Our team has installed equipment for hundreds of workshops, vehicle inspection centers, commercial buildings and industrial facilities across the country. Every project — large or small — is backed by the same commitment to quality, professionalism and after-sales support that has defined us since day one.',
   'Today, we are the authorized distributor for world-renowned brands including BendPak, Fujitsu, OMIA, VTEQ and Electrolux. Our technical center in Addis Ababa houses our engineering team, training facilities and after-sales workshop — keeping our customers productive for decades to come.',
 ]
 
 const VISION_MISSION = [
-  { icon: FiGlobe,      title: 'Our Vision',  text: "To be Ethiopia's most trusted industrial equipment partner — setting the national benchmark for quality, safety and after-sales service." },
+  { icon: FiGlobe, title: 'Our Vision', text: "To be Ethiopia's most trusted industrial equipment partner — setting the national benchmark for quality, safety and after-sales service." },
   { icon: FiTrendingUp, title: 'Our Mission', text: 'To import, supply and install world-class equipment with full local support — empowering workshops, facilities and businesses to operate at their best.' },
-  { icon: FiUsers,      title: 'Our People',  text: "A multidisciplinary team of certified engineers, technicians and customer-care specialists committed to your project's success." },
+  { icon: FiUsers, title: 'Our People', text: "A multidisciplinary team of certified engineers, technicians and customer-care specialists committed to your project's success." },
 ]
 
 const TIMELINE = [
-  { year: '1985', title: 'Founded in Addis Ababa', text: 'Gigar Trading opens its doors, supplying spare parts and basic workshop equipment.' },
-  { year: '1996', title: 'Brand Partnerships',    text: 'Becomes authorized distributor for leading international brands.' },
+  { year: '1995', title: 'Founded in Addis Ababa', text: 'Gigar Trading opens its doors, supplying spare parts and basic workshop equipment.' },
+  { year: '1996', title: 'Brand Partnerships', text: 'Becomes authorized distributor for leading international brands.' },
   { year: '2008', title: 'Technical Center Opens', text: 'Launched our dedicated Technical Center on Ledeta Street for installations and service.' },
-  { year: '2018', title: 'Elevator Division',      text: 'Expanded into building elevators, escalators and stair lifts.' },
+  { year: '2018', title: 'Elevator Division', text: 'Expanded into building elevators, escalators and stair lifts.' },
   { year: '2024', title: 'GPS & Heavy Equipment', text: 'Launched GPS speed-limit device certification and heavy-equipment distribution.' },
 ]
 
 
 const WHY_US = [
-  { icon: FiAward, title: '39+ Years of Trust', text: 'Serving Ethiopian industry since 1985 E.C. with consistent, certified quality.' },
+  { icon: FiAward, title: '20+ Years of Trust', text: 'Serving Ethiopian industry since 1995 E.C. with consistent, certified quality.' },
   { icon: FiShield, title: 'Authorized Distributor', text: 'Official partner of BendPak, Fujitsu, OMIA, VTEQ and Electrolux.' },
   { icon: FiTruck, title: 'Full Installation', text: 'From site survey to commissioning — our team handles the entire project.' },
   { icon: FiHeadphones, title: '24/7 After-Sales', text: 'Maintenance contracts and emergency call-out support across the country.' },
@@ -53,19 +53,17 @@ const PROCESS_STEPS = [
   { step: '04', title: 'After-Sales', text: 'Training, warranty support and annual maintenance keep your equipment running for decades.' },
 ]
 
-// Sample brand logos — each entry has a sample image URL the admin can later
-// replace with the real brand logos. Using picsum.photos seed URLs which are
-// 100% reliable. To swap a logo: edit the `image` field below to point to your
-// own /public/uploads/<brand>.png or any other URL.
+// Sample brand logos — authorized OEM brand partners.
 const BRAND_LOGOS = [
-  { name: 'BendPak', image: 'https://picsum.photos/seed/bendpak/240/120' },
-  { name: 'Fujitsu', image: 'https://picsum.photos/seed/fujitsu/240/120' },
-  { name: 'OMIA', image: 'https://picsum.photos/seed/omia/240/120' },
-  { name: 'VTEQ', image: 'https://picsum.photos/seed/vteq/240/120' },
-  { name: 'Electrolux', image: 'https://picsum.photos/seed/electrolux/240/120' },
-  { name: 'LGS', image: 'https://picsum.photos/seed/lgs/240/120' },
-  { name: 'Schindler', image: 'https://picsum.photos/seed/schindler/240/120' },
-  { name: 'Otis', image: 'https://picsum.photos/seed/otis/240/120' },
+  { name: 'BendPak', image: '/images/brands/bendpack.png', category: 'Vehicle Lifts' },
+  { name: 'Fujitsu', image: '/images/brands/fujitsu.png', category: 'VRF & AC' },
+  { name: 'VTEQ', image: '/images/brands/vteq.png', category: 'Test Lines' },
+  { name: 'LGS', image: '/images/brands/lgs.png', category: 'Elevators' },
+  { name: 'Hazet', image: '/images/brands/hazet.png', category: 'Special Tools' },
+  { name: 'Hitachi', image: '/images/brands/hitache.png', category: 'Machinery' },
+  { name: 'Virtus', image: '/images/brands/virtus.png', category: 'Automotive' },
+  { name: 'Aote', image: '/images/brands/aote.png', category: 'Hoists & Lifts' },
+  { name: 'Weite', image: '/images/brands/weite.png', category: 'Safety Systems' },
 ]
 
 // Sample service line cover images — admin can swap by editing this map.
@@ -122,38 +120,64 @@ export default function Home() {
       {/* HERO CAROUSEL */}
       <HeroCarousel />
 
-      {/* BRANDS MARQUEE — sample logo images the admin can later swap */}
-      <section className="border-y border-gigar-navy/10 bg-gigar-mist py-8">
+      {/* BRANDS SECTION — Authorized Global Partners & OEM Brands */}
+      <section className="relative border-y border-gigar-navy/10 bg-gradient-to-b from-gigar-mist/70 via-white to-gigar-mist/50 py-12 lg:py-16">
         <div className="container-page">
-          <p className="mb-5 text-center text-xs font-bold uppercase tracking-[0.25em] text-gigar-navy/50">
-            Official authorized distributor of world-class brands
-          </p>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
+          <div className="mx-auto mb-10 max-w-3xl text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-gigar-red/10 px-3.5 py-1 text-xs font-black uppercase tracking-wider text-gigar-red">
+              <span className="h-1.5 w-1.5 rounded-full bg-gigar-red animate-pulse" />
+              Direct OEM Partnerships
+            </span>
+            <h2 className="mt-3 font-display text-2xl font-black uppercase tracking-tight text-gigar-navy sm:text-3xl lg:text-4xl">
+              Global Partners &amp; OEM Brands
+            </h2>
+            <div className="mx-auto mt-2 h-1 w-16 rounded-full bg-gradient-to-r from-gigar-red to-gigar-gold" />
+            <p className="mx-auto mt-3 max-w-2xl text-sm font-semibold leading-relaxed text-gigar-navy/80 sm:text-base">
+              Direct authorized distributor and certified technical service provider for world-class automotive, vertical transportation, and industrial machinery brands.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9 sm:gap-4">
             {BRAND_LOGOS.map((b, i) => (
               <motion.div
                 key={b.name}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
-                whileHover={{ scale: 1.05, y: -2 }}
-                className="group relative flex flex-col items-center justify-center overflow-hidden rounded-xl bg-white px-3 py-4 shadow-sm ring-1 ring-gigar-navy/5 transition hover:shadow-gigar-soft hover:ring-gigar-red/20"
+                transition={{ delay: i * 0.04, duration: 0.35 }}
+                whileHover={{ y: -6, scale: 1.05 }}
+                className="group relative flex flex-col items-center justify-between overflow-hidden rounded-2xl border border-gigar-navy/10 bg-white p-3.5 shadow-sm transition-all duration-300 hover:border-gigar-red/40 hover:bg-gradient-to-b hover:from-white hover:to-red-50/20 hover:shadow-xl hover:shadow-gigar-red/10 hover:ring-2 hover:ring-gigar-red/30"
               >
-                <SmartImage
-                  src={b.image}
-                  alt={`${b.name} logo`}
-                  fallbackSeed={b.name.toLowerCase()}
-                  className="h-12 w-full max-w-[120px] object-contain opacity-70 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0"
+                {/* Fancy light-sweep shimmer effect on hover */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-y-full -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-0 transition-all duration-700 ease-out group-hover:left-[200%] group-hover:opacity-100"
                 />
-                <span className="mt-2 text-xs font-bold uppercase tracking-wider text-gigar-navy/60 transition group-hover:text-gigar-red">
-                  {b.name}
-                </span>
+
+                {/* Logo container with clear display and fancy hover scale */}
+                <div className="flex h-16 w-full items-center justify-center p-1 sm:h-20">
+                  <SmartImage
+                    src={b.image}
+                    alt={`${b.name} logo`}
+                    fallbackSeed={b.name.toLowerCase()}
+                    className="max-h-full max-w-[105px] object-contain opacity-95 transition-all duration-300 ease-out group-hover:scale-115 group-hover:opacity-100 group-hover:drop-shadow-md"
+                  />
+                </div>
+
+                {/* Brand label and category */}
+                <div className="mt-2 text-center">
+                  <span className="block text-xs font-black uppercase tracking-wider text-gigar-navy transition-colors duration-200 group-hover:text-gigar-red">
+                    {b.name}
+                  </span>
+                  {b.category && (
+                    <span className="mt-0.5 block text-[10px] font-semibold text-gigar-navy/50 transition-colors duration-200 group-hover:text-gigar-navy/80">
+                      {b.category}
+                    </span>
+                  )}
+                </div>
               </motion.div>
             ))}
           </div>
-          <p className="mt-4 text-center text-[10px] text-gigar-navy/40">
-            Sample brand logos — the admin can swap these for the real logos later in <code className="rounded bg-gigar-navy/5 px-1">Home.jsx → BRAND_LOGOS</code>.
-          </p>
         </div>
       </section>
 
@@ -414,7 +438,7 @@ export default function Home() {
               Four decades of growth
             </h2>
             <p className="mt-3 text-gigar-navy/70">
-              From a small spare-parts shop on Ledeta Street in 1985 to one of Ethiopia's most trusted industrial equipment suppliers.
+              From a small spare-parts shop on Ledeta Street in 1995 to one of Ethiopia's most trusted industrial equipment suppliers.
             </p>
           </AnimatedSection>
           <div className="relative mx-auto max-w-4xl">
@@ -426,13 +450,11 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.5, delay: i * 0.05 }}
-                className={`relative mb-10 flex gap-6 sm:w-1/2 ${
-                  i % 2 === 0 ? 'sm:pr-12 sm:text-right' : 'sm:ml-auto sm:pl-12'
-                }`}
+                className={`relative mb-10 flex gap-6 sm:w-1/2 ${i % 2 === 0 ? 'sm:pr-12 sm:text-right' : 'sm:ml-auto sm:pl-12'
+                  }`}
               >
-                <div className={`absolute top-2 h-3 w-3 rounded-full bg-gigar-red ring-4 ring-white ${
-                  i % 2 === 0 ? 'right-0 sm:-right-1.5' : 'left-0 sm:-left-1.5'
-                }`} />
+                <div className={`absolute top-2 h-3 w-3 rounded-full bg-gigar-red ring-4 ring-white ${i % 2 === 0 ? 'right-0 sm:-right-1.5' : 'left-0 sm:-left-1.5'
+                  }`} />
                 <div className="card-soft p-5 text-left">
                   <div className="font-display text-xl font-extrabold text-gigar-gold">{t.year}</div>
                   <h3 className="mt-1 font-display text-lg font-bold text-gigar-navy">{t.title}</h3>
@@ -447,9 +469,9 @@ export default function Home() {
       {/* SPECS CARD — Building Elevators technical briefing */}
       <SpecsCard />
 
-      {/* WHY CHOOSE US — beige-grey background per user request */}
-      <section className="relative overflow-hidden bg-gigar-red py-20 text-white lg:py-28">
-        <div className="pointer-events-none absolute right-0 top-0 h-96 w-96 rounded-full bg-gigar-navy/15 blur-3xl" />
+      {/* WHY CHOOSE US — deep warm navy background for premium contrast */}
+      <section className="relative overflow-hidden bg-gigar-navyDark py-20 text-white lg:py-28">
+        <div className="pointer-events-none absolute right-0 top-0 h-96 w-96 rounded-full bg-gigar-redHover/10 blur-3xl" />
         <div className="pointer-events-none absolute bottom-0 left-0 h-96 w-96 rounded-full bg-gigar-gold/15 blur-3xl" />
 
         <div className="container-page relative">
@@ -460,7 +482,7 @@ export default function Home() {
             <h2 className="mt-4 font-display text-3xl font-extrabold sm:text-4xl">
               The trusted industrial partner for Ethiopian businesses
             </h2>
-            <p className="mt-4 text-white/70">
+            <p className="mt-4 text-white/80">
               For nearly four decades, organizations across Ethiopia have relied on Gigar Trading
               for premium equipment, expert installation and unwavering after-sales support.
             </p>
@@ -475,13 +497,13 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 whileHover={{ y: -6 }}
-                className="group rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm transition-all hover:border-gigar-navy/40 hover:bg-white/10"
+                className="group rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm transition-all hover:border-gigar-gold/40 hover:bg-white/10"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gigar-navy text-white transition-all group-hover:bg-gigar-gold group-hover:text-gigar-navy">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-gigar-gold transition-all group-hover:bg-gigar-gold group-hover:text-gigar-navyDark">
                   <item.icon className="h-6 w-6" />
                 </div>
-                <h3 className="mt-5 font-display text-lg font-bold">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">{item.text}</p>
+                <h3 className="mt-5 font-display text-lg font-bold text-white">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/75">{item.text}</p>
               </motion.div>
             ))}
           </div>
@@ -586,13 +608,13 @@ export default function Home() {
       {/* TRUSTED CUSTOMERS */}
       <FeaturedCustomers />
 
-      {/* STATS BANNER */}
-      <section className="relative overflow-hidden bg-gigar-red py-16 text-white">
+      {/* STATS BANNER — refined graphite & navy strip matching header/footer tone */}
+      <section className="relative overflow-hidden border-y border-white/10 bg-gradient-to-r from-gigar-navy via-gigar-graphite to-gigar-navy py-16 text-white">
         <div className="container-page relative">
           <div className="grid gap-8 text-center md:grid-cols-4">
             {[
-              { v: '1985', l: 'Year established' },
-              { v: '39+', l: 'Years of experience' },
+              { v: '1995', l: 'Year established' },
+              { v: '20+', l: 'Years of experience' },
               { v: '12', l: 'Global brand partners' },
               { v: '500+', l: 'Projects delivered' },
             ].map((s, i) => (
@@ -604,8 +626,8 @@ export default function Home() {
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 className="flex flex-col items-center"
               >
-                <div className="font-display text-5xl font-extrabold tracking-tight sm:text-6xl">{s.v}</div>
-                <div className="mt-2 text-sm font-medium uppercase tracking-widest text-white/80">{s.l}</div>
+                <div className="font-display text-5xl font-extrabold tracking-tight text-white sm:text-6xl drop-shadow-sm">{s.v}</div>
+                <div className="mt-2 text-xs font-bold uppercase tracking-widest text-gigar-gold">{s.l}</div>
               </motion.div>
             ))}
           </div>

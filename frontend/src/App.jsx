@@ -21,12 +21,25 @@ const AdminPostList       = lazy(() => import('./pages/admin/PostList'))
 const AdminPostEditor     = lazy(() => import('./pages/admin/PostEditor'))
 const AdminCarouselManager = lazy(() => import('./pages/admin/CarouselManager'))
 const AdminCustomerManager = lazy(() => import('./pages/admin/CustomerManager'))
+const AdminUserManager     = lazy(() => import('./pages/admin/UserManager'))
 
 export default function App() {
   return (
     <Routes>
+      {/* Standalone Login — displays ONLY the login page, no other content (no navbar, no footer) */}
+      <Route path="/login" element={<Login />} />
+
+      {/* Admin (protected + lazy) — self-contained with AdminShell */}
+      <Route path="/admin" element={<ProtectedRoute><Suspense fallback={<PageFallback />}><AdminDashboard /></Suspense></ProtectedRoute>} />
+      <Route path="/admin/posts" element={<ProtectedRoute><Suspense fallback={<PageFallback />}><AdminPostList /></Suspense></ProtectedRoute>} />
+      <Route path="/admin/posts/new" element={<ProtectedRoute><Suspense fallback={<PageFallback />}><AdminPostEditor /></Suspense></ProtectedRoute>} />
+      <Route path="/admin/posts/:id/edit" element={<ProtectedRoute><Suspense fallback={<PageFallback />}><AdminPostEditor /></Suspense></ProtectedRoute>} />
+      <Route path="/admin/carousel" element={<ProtectedRoute><Suspense fallback={<PageFallback />}><AdminCarouselManager /></Suspense></ProtectedRoute>} />
+      <Route path="/admin/customers" element={<ProtectedRoute><Suspense fallback={<PageFallback />}><AdminCustomerManager /></Suspense></ProtectedRoute>} />
+      <Route path="/admin/users" element={<ProtectedRoute requireAdmin><Suspense fallback={<PageFallback />}><AdminUserManager /></Suspense></ProtectedRoute>} />
+
+      {/* Public website pages with standard Layout (Navbar + Page + Footer) */}
       <Route element={<Layout />}>
-        {/* Public — loaded eagerly (the landing experience) */}
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Services />} />
@@ -36,15 +49,6 @@ export default function App() {
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/login" element={<Login />} />
-
-        {/* Admin (protected + lazy) */}
-        <Route path="/admin" element={<ProtectedRoute><Suspense fallback={<PageFallback />}><AdminDashboard /></Suspense></ProtectedRoute>} />
-        <Route path="/admin/posts" element={<ProtectedRoute><Suspense fallback={<PageFallback />}><AdminPostList /></Suspense></ProtectedRoute>} />
-        <Route path="/admin/posts/new" element={<ProtectedRoute><Suspense fallback={<PageFallback />}><AdminPostEditor /></Suspense></ProtectedRoute>} />
-        <Route path="/admin/posts/:id/edit" element={<ProtectedRoute><Suspense fallback={<PageFallback />}><AdminPostEditor /></Suspense></ProtectedRoute>} />
-        <Route path="/admin/carousel" element={<ProtectedRoute><Suspense fallback={<PageFallback />}><AdminCarouselManager /></Suspense></ProtectedRoute>} />
-        <Route path="/admin/customers" element={<ProtectedRoute><Suspense fallback={<PageFallback />}><AdminCustomerManager /></Suspense></ProtectedRoute>} />
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

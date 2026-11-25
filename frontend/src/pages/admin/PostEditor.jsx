@@ -10,6 +10,7 @@ import AdminShell from '../../components/AdminShell'
 import Loader from '../../components/Loader'
 import { adminApi } from '../../api/client'
 import { sanitizeHtml } from '../../utils/sanitize'
+import { toYoutubeEmbedUrl } from '../../utils/format'
 
 const EMPTY = {
   title: '', slug: '', excerpt: '', description: '',
@@ -221,7 +222,7 @@ export default function AdminPostEditor() {
               <div className="mt-4 overflow-hidden rounded-xl border border-gigar-navy/10">
                 {form.media_type === 'youtube' ? (
                   <div className="aspect-video">
-                    <iframe src={form.media_url} className="h-full w-full" title="Preview" />
+                    <iframe src={toYoutubeEmbedUrl(form.media_url)} className="h-full w-full" title="Preview" />
                   </div>
                 ) : form.media_type === 'video' ? (
                   <video src={form.media_url.startsWith('http') ? form.media_url : `${import.meta.env.VITE_PUBLIC_BASE_URL || 'http://localhost:8000'}/storage/${form.media_url}`} controls poster={form.media_poster} className="aspect-video w-full object-cover" />

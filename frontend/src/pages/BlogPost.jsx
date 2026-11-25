@@ -9,7 +9,7 @@ import Loader from '../components/Loader'
 import BlogCard from '../components/BlogCard'
 import AnimatedSection from '../components/AnimatedSection'
 import { publicApi } from '../api/client'
-import { formatDate, getMediaPath } from '../utils/format'
+import { formatDate, getMediaPath, toYoutubeEmbedUrl } from '../utils/format'
 import { sanitizeHtml } from '../utils/sanitize'
 
 export default function BlogPost() {
@@ -104,7 +104,7 @@ export default function BlogPost() {
           {isYoutube ? (
             <div className="aspect-video">
               <iframe
-                src={post.media_url}
+                src={toYoutubeEmbedUrl(post.media_url)}
                 title={post.title}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen

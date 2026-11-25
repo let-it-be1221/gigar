@@ -6,7 +6,6 @@ import {
 } from 'react-icons/fi'
 import AnimatedSection from '../components/AnimatedSection'
 import SmartImage from '../components/SmartImage'
-import Loader from '../components/Loader'
 import TechnicalSpecs from '../components/TechnicalSpecs'
 import { publicApi } from '../api/client'
 
@@ -76,43 +75,147 @@ const PRODUCT_IMAGES = {
   'heavy-equipment':         { image: 'https://picsum.photos/seed/heavy-equipment/800/600' },
 }
 
+// Default initial products catalog so page renders instantly without any loading spinner
+const DEFAULT_PRODUCTS = [
+  {
+    id: 'building-elevators',
+    icon: 'elevator',
+    title: 'Building Elevators',
+    tagline: 'Traction, hydraulic & MRL elevator systems',
+    description: 'Traction elevators for mid/high-rise buildings, hydraulic elevators for low-rise installations, and machine-room-less (MRL) elevators for modern commercial buildings. All systems include steel ropes, counterweights, regenerative drives and emergency backup.',
+    long_description: 'Gigar Trading is renowned for importing high-quality building elevators and equipping them with professional installation teams. We have successfully installed elevators for government agencies and private commercial buildings across Ethiopia, with full traffic analysis, load calculations and 24/7 emergency call-out support. Every installation is backed by a multi-year Annual Maintenance Contract and genuine OEM spare parts inventory.',
+    cover_image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1200&q=80&auto=format&fit=crop',
+    features: ['Traction (6+ floors)', 'Hydraulic (2-5 floors)', 'MRL systems', '24/7 emergency support'],
+  },
+  {
+    id: 'building-lifts',
+    icon: 'lift',
+    title: 'Building Lifts',
+    tagline: 'Vertical mobility for any staircase',
+    description: 'Stair lifts for elderly and mobility-impaired residents, curved and straight rail systems with custom 3D-measured rails. Includes seatbelts, obstruction sensors, swivel seats, battery backup and remote control call-and-send operation.',
+    long_description: 'Gigar Trading supplies and installs stair lifts for residential and commercial buildings, restoring independent mobility for elderly and mobility-impaired residents. Every rail is custom 3D-measured to follow the exact geometry of your staircase — straight or curved, single-flight or multi-landing. Our team handles installation in a single day with no structural modifications, and every unit includes battery backup for power cuts, obstruction sensors, swivel seats and remote call-and-send operation.',
+    cover_image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80&auto=format&fit=crop',
+    features: ['Straight-rail stair lifts', 'Curved-rail stair lifts', 'Battery backup', 'Same-day installation'],
+  },
+  {
+    id: 'paint-booths',
+    icon: 'spray',
+    title: 'Paint Booths',
+    tagline: 'Dust-free, temperature-controlled spray booths',
+    description: 'OMIA vehicle paint booths with advanced downdraft ventilation, precise temperature control (20-25°C) and humidity management for professional paint finishes. Full installation includes foundation, electrical, exhaust ducting and air-balance certification.',
+    long_description: 'Gigar Trading supplies and installs OMIA paint booths for professional vehicle paint shops. Each booth features advanced downdraft ventilation that removes overspray and dust, precise temperature control (20-25°C) for optimal paint flow, and humidity management to eliminate defects. We handle the full installation — foundation preparation, electrical connections, exhaust ducting and final air-balance certification — so your booth is ready for production on day one. Every installation includes operator training and a preventive maintenance contract.',
+    cover_image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80&auto=format&fit=crop',
+    features: ['Downdraft ventilation', 'Temperature control 20-25°C', 'Humidity management', 'Air-balance certification'],
+  },
+  {
+    id: 'facility-equipment',
+    icon: 'ac',
+    title: 'Facility Equipments',
+    tagline: 'Air conditioning, washing machines & power systems',
+    description: 'Fujitsu split, cassette and VRF air-conditioning systems, LGS duty washing machines for hotels/hospitals/laundromats, and complete facility equipment supply. Low water and energy consumption, with full preventive-maintenance contracts.',
+    long_description: 'Gigar Trading equips hotels, hospitals, laundromats and office towers with the full spectrum of facility equipment — Fujitsu VRF and split air-conditioning systems, LGS heavy-duty industrial washing machines, backup generators and material-handling equipment. We design each installation around the customer\'s daily volume and energy budget, and back it with one annual maintenance contract that covers all equipment — simplified operations, lower total cost of ownership, and a single call-out number for everything.',
+    cover_image: 'https://images.unsplash.com/photo-1542362567-b07e54358753?w=1200&q=80&auto=format&fit=crop',
+    features: ['Fujitsu VRF systems', 'Industrial washing machines', 'Energy efficient', 'Full AMC available'],
+  },
+  {
+    id: 'vehicle-test-equipment',
+    icon: 'gauge',
+    title: 'Vehicle Test Equipments',
+    tagline: 'Brake, suspension, side-slip & headlight testing',
+    description: 'VTEQ vehicle test lanes for inspection centers — brake testers (per-wheel force + imbalance), suspension testers, side-slip plates and headlight aligners. Complete installation includes mechanical, electrical, software commissioning and operator training.',
+    long_description: 'Gigar Trading supplies and installs complete VTEQ vehicle test lanes for government and private inspection centers. Each lane includes four core measurement stations — brake testers (per-wheel force and imbalance), suspension testers, side-slip plates and headlight aligners — integrated through a unified software platform. Our engineers handle the full installation: mechanical foundations, electrical connections, software commissioning and operator training. The result is a test lane that delivers international-standard measurement accuracy under continuous daily use, with annual recertification support.',
+    cover_image: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=1200&q=80&auto=format&fit=crop',
+    features: ['Brake tester', 'Suspension tester', 'Side-slip plate', 'Headlight aligner'],
+  },
+]
+
+const DEFAULT_CUST_STATS = {
+  'building-elevators': { clients: 12, units: 148 },
+  'building-lifts': { clients: 8, units: 42 },
+  'paint-booths': { clients: 14, units: 36 },
+  'facility-equipment': { clients: 18, units: 310 },
+  'vehicle-test-equipment': { clients: 9, units: 28 },
+}
+
 export default function Services() {
-  const [products, setProducts]   = useState([])
-  const [custStats, setCustStats] = useState({})
-  const [loading, setLoading]     = useState(true)
+  const [products, setProducts] = useState(() => {
+    try {
+      const cached = localStorage.getItem('gigar_cached_products')
+      if (cached) {
+        const parsed = JSON.parse(cached)
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed
+      }
+    } catch (_) {}
+    return DEFAULT_PRODUCTS
+  })
+
+  const [custStats, setCustStats] = useState(() => {
+    try {
+      const cached = localStorage.getItem('gigar_cached_cust_stats')
+      if (cached) {
+        const parsed = JSON.parse(cached)
+        if (parsed && typeof parsed === 'object') return parsed
+      }
+    } catch (_) {}
+    return DEFAULT_CUST_STATS
+  })
+
+  // Always initialize active service line to the first service tab and category
   const [activeLine, setActiveLine] = useState('supplying-and-installing')
   const [activeCat, setActiveCat]   = useState('building-elevators')
   const location = useLocation()
 
+  // Quietly fetch freshest products & stats in the background without blocking the UI
   useEffect(() => {
-    Promise.all([publicApi.products(), publicApi.customerStats()])
-      .then(([p, cs]) => {
-        setProducts(p.data.products || [])
-        setCustStats(cs.data.stats || {})
+    publicApi.products()
+      .then((p) => {
+        if (p.data?.products && Array.isArray(p.data.products) && p.data.products.length > 0) {
+          setProducts(p.data.products)
+          try { localStorage.setItem('gigar_cached_products', JSON.stringify(p.data.products)) } catch (_) {}
+        }
       })
       .catch(() => {})
-      .finally(() => setLoading(false))
+
+    publicApi.customerStats()
+      .then((cs) => {
+        if (cs.data?.stats) {
+          setCustStats(cs.data.stats)
+          try { localStorage.setItem('gigar_cached_cust_stats', JSON.stringify(cs.data.stats)) } catch (_) {}
+        }
+      })
+      .catch(() => {})
   }, [])
 
-  // Read the hash on mount + whenever it changes — when navigating from the
-  // navbar Services bar (e.g. /services#maintenance-service) we switch to
-  // that line automatically.
+  // Whenever navigating to /services via navbar or changing routes:
+  // always reset to the first service line and first equipment category (unless explicit #hash is given)
   useEffect(() => {
     if (location.hash) {
       const id = location.hash.replace(/^#/, '')
       if (SERVICE_LINES.some((l) => l.id === id)) {
         setActiveLine(id)
+        return
       }
     }
-  }, [location.hash])
+    setActiveLine('supplying-and-installing')
+    setActiveCat('building-elevators')
+  }, [location.pathname, location.hash])
+
+  // Listen for reset events (e.g. clicking the Services navbar item while already on /services)
+  useEffect(() => {
+    const handleReset = () => {
+      setActiveLine('supplying-and-installing')
+      setActiveCat('building-elevators')
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('gigar:reset-services', handleReset)
+    return () => window.removeEventListener('gigar:reset-services', handleReset)
+  }, [])
 
   const sidebarProducts = products.filter((p) =>
     SIDEBAR_CATEGORIES.includes(p.id) && p.long_description,
   )
   const activeProduct = products.find((p) => p.id === activeCat)
   const cs = activeProduct ? (custStats[activeProduct.id] || { clients: 0, units: 0 }) : { clients: 0, units: 0 }
-
-  if (loading) return <div className="flex justify-center py-32"><Loader fullscreen label="Loading services…" /></div>
 
   return (
     <>
@@ -335,10 +438,7 @@ export default function Services() {
               <p className="mb-6 max-w-3xl text-base leading-relaxed text-gigar-navy/80">
                 Building elevators, lifts, paint booths, vehicle test equipment, facility equipment and more — supplied, installed and serviced by certified Gigar technicians across Ethiopia.
               </p>
-              {loading ? (
-                <div className="flex justify-center py-16"><Loader label="Loading products…" /></div>
-              ) : (
-                <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
                   {products.map((p, i) => {
                     const imgMeta = PRODUCT_IMAGES[p.id] || { image: `https://picsum.photos/seed/${p.id}/600/450` }
                     const img = imgMeta.image || imgMeta
@@ -372,7 +472,6 @@ export default function Services() {
                     )
                   })}
                 </div>
-              )}
               <div className="mt-16"><TechnicalSpecs /></div>
             </motion.div>
           </div>

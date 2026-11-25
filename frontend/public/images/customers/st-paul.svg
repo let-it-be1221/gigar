@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="200" height="120">
+  <rect width="200" height="120" rx="16" fill="#0d47a1"/>
+  <rect x="88" y="24" width="24" height="48" rx="4" fill="#ffffff"/>
+  <rect x="76" y="36" width="48" height="24" rx="4" fill="#ffffff"/>
+  <circle cx="100" cy="48" r="7" fill="#00e5ff"/>
+  <text x="100" y="90" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="12" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="1">ST. PAUL</text>
+  <text x="100" y="104" font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="#90caf9" text-anchor="middle" letter-spacing="1.5">HOSPITAL · MMC</text>
+</svg>

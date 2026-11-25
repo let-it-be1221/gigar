@@ -30,3 +30,36 @@ export function getMediaPath(url) {
   if (!url) return ''
   return url.startsWith('http') ? url : `${import.meta.env.VITE_PUBLIC_BASE_URL || 'http://localhost:8000'}/storage/${url.replace(/^\/+/, '')}`
 }
+
+export function toYoutubeEmbedUrl(url) {
+  if (!url) return ''
+  try {
+    const raw = url.trim()
+    // Already in embed format
+    if (raw.includes('youtube.com/embed/')) return raw
+
+    // Standard watch URL: youtube.com/watch?v=ID
+    if (raw.includes('youtube.com/watch')) {
+      const parsed = new URL(raw)
+      const v = parsed.searchParams.get('v')
+      if (v) return `https://www.youtube.com/embed/${v}`
+    }
+
+    // Shortened URL: youtu.be/ID
+    if (raw.includes('youtu.be/')) {
+      const parsed = new URL(raw)
+      const id = parsed.pathname.replace(/^\/+/, '')
+      if (id) return `https://www.youtube.com/embed/${id}`
+    }
+
+    // Shorts URL: youtube.com/shorts/ID
+    if (raw.includes('youtube.com/shorts/')) {
+      const parts = raw.split('/shorts/')
+      if (parts[1]) {
+        const id = parts[1].split('?')[0].split('/')[0]
+        return `https://www.youtube.com/embed/${id}`
+      }
+    }
+  } catch {}
+  return url
+}

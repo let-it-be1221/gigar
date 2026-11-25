@@ -60,6 +60,7 @@ class CustomerController extends Controller
     {
         $stats = Cache::remember('public.customer_stats', 300, function () {
             $rows = Customer::active()
+                ->reorder() // Clear scopeActive order-by to prevent MySQL ONLY_FULL_GROUP_BY error
                 ->whereNotNull('equipment_category')
                 ->selectRaw('equipment_category, COUNT(*) as clients, SUM(units_installed) as units')
                 ->groupBy('equipment_category')

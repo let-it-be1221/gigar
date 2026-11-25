@@ -34,7 +34,7 @@ class Post extends Model
     ];
 
     /**
-     * Auto-generate slug from title when not provided.
+     * Auto-generate slug from title on creation when not provided.
      */
     protected static function booted(): void
     {
@@ -43,11 +43,8 @@ class Post extends Model
             $post->published_at ??= now();
         });
 
-        static::updating(function (Post $post) {
-            if ($post->isDirty('title') && ! $post->isDirty('slug')) {
-                $post->slug = Str::slug($post->title) . '-' . Str::random(6);
-            }
-        });
+        // Slugs remain immutable on update to preserve existing bookmarks,
+        // backlinks, and search engine index rankings when editing titles.
     }
 
     /**

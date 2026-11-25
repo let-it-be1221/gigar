@@ -58,7 +58,7 @@ export default function AdminCarouselManager() {
       setForm((f) => ({ ...f, [target]: data.url }))
       toast.success(target === 'video_url' ? 'Video uploaded' : 'Image uploaded')
     } catch (err) {
-      toast.error('Upload failed')
+      toast.error('Upload failed: ' + (err?.response?.data?.message || err?.message || 'Please check file size limits'))
     } finally {
       setUploading(false)
     }
@@ -66,25 +66,21 @@ export default function AdminCarouselManager() {
 
   const submit = async (e) => {
     e?.preventDefault?.()
-    // For an image slide: image_url is required.
-    // For a video slide: image_url serves as the poster frame (shown while the
-    // video buffers), so it's still required — but we'll accept video_poster
-    // as an alternative if the admin set that explicitly.
     if (!form.title?.trim()) {
       toast.error('Title is required')
       return
     }
-    if (!form.image_url?.trim() && !form.video_poster?.trim() && !form.video_url?.trim()) {
-      toast.error('Either an image or a video is required')
+    if (!form.image_url?.trim() && !form.video_url?.trim()) {
+      toast.error('Either a slide image or a background video is required')
       return
     }
     setSaving(true)
     try {
       const payload = { ...form }
       // Auto-set media_type so the backend/frontend knows which render path to use
-      if (!payload.media_type) {
-        payload.media_type = payload.video_url ? 'video' : 'image'
-      }
+      payload.media_type = payload.video_url?.trim() ? 'video' : 'image'
+
+      try { localStorage.removeItem('gigar_carousel_slides') } catch {}
       if (editing === 'new') {
         const { data } = await adminApi.createCarouselSlide(payload)
         toast.success('Slide created')
@@ -104,6 +100,7 @@ export default function AdminCarouselManager() {
 
   const toggleActive = async (s) => {
     try {
+      localStorage.removeItem('gigar_carousel_slides')
       const { data } = await adminApi.toggleCarouselSlide(s.id)
       setSlides((sl) => sl.map((x) => x.id === s.id ? { ...x, is_active: data.is_active } : x))
       toast.success(data.is_active ? 'Slide activated' : 'Slide deactivated')
@@ -114,6 +111,7 @@ export default function AdminCarouselManager() {
 
   const destroy = async (s) => {
     try {
+      localStorage.removeItem('gigar_carousel_slides')
       await adminApi.deleteCarouselSlide(s.id)
       setSlides((sl) => sl.filter((x) => x.id !== s.id))
       toast.success('Slide deleted')
@@ -222,7 +220,9 @@ export default function AdminCarouselManager() {
             {/* Image upload + preview */}
             <div className="lg:col-span-2 space-y-4">
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-gigar-navy">Slide image *</label>
+                <label className="mb-1.5 block text-sm font-semibold text-gigar-navy">
+                  Slide image {form.video_url ? <span className="font-normal text-gigar-navy/50">(optional poster frame for video)</span> : <span className="text-gigar-red">*</span>}
+                </label>
                 <div
                   onClick={() => fileInputRef.current?.click()}
                   onDragOver={(e) => e.preventDefault()}

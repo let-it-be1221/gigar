@@ -1,7 +1,7 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
-  FiLayout, FiFileText, FiPlus, FiImage, FiUsers, FiLogOut, FiExternalLink,
+  FiLayout, FiFileText, FiPlus, FiImage, FiBriefcase, FiUsers, FiLogOut, FiExternalLink,
   FiChevronLeft,
 } from 'react-icons/fi'
 import { useAuth } from '../context/AuthContext'
@@ -11,12 +11,15 @@ const NAV = [
   { to: '/admin/posts',      label: 'All Posts',  icon: FiFileText },
   { to: '/admin/posts/new',  label: 'New Post',   icon: FiPlus },
   { to: '/admin/carousel',   label: 'Carousel',   icon: FiImage },
-  { to: '/admin/customers',  label: 'Customers',  icon: FiUsers },
+  { to: '/admin/customers',  label: 'Customers',  icon: FiBriefcase },
+  { to: '/admin/users',      label: 'Users',      icon: FiUsers, adminOnly: true },
 ]
 
 export default function AdminShell({ title = 'Admin', subtitle, action, children }) {
-  const { user, logout } = useAuth()
+  const { user, isAdmin, logout } = useAuth()
   const navigate = useNavigate()
+
+  const navItems = NAV.filter((item) => !item.adminOnly || isAdmin)
 
   return (
     <div className="min-h-screen bg-gigar-mist">
@@ -43,7 +46,7 @@ export default function AdminShell({ title = 'Admin', subtitle, action, children
         {/* Sidebar */}
         <aside className="hidden lg:block">
           <nav className="sticky top-6 space-y-1 rounded-2xl bg-white p-3 shadow-gigar-soft">
-            {NAV.map((item) => (
+            {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -68,7 +71,7 @@ export default function AdminShell({ title = 'Admin', subtitle, action, children
         {/* Mobile nav */}
         <div className="lg:hidden">
           <nav className="flex gap-2 overflow-x-auto pb-1 hide-scrollbar">
-            {NAV.map((item) => (
+            {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}

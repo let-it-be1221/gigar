@@ -49,63 +49,68 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative overflow-hidden bg-gigar-red text-white">
-      {/* Decorative gradient blob */}
-      <div className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-gigar-navy/30 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 left-0 h-72 w-72 rounded-full bg-gigar-gold/20 blur-3xl" />
+    <footer className="relative overflow-hidden bg-[#181D26] text-white">
+      {/* Decorative ambient gradient blobs */}
+      <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-gigar-redHover/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 left-0 h-80 w-80 rounded-full bg-gigar-gold/10 blur-3xl" />
 
       {/* Top CTA strip */}
-      <div className="relative border-b border-white/10">
+      <div className="relative border-b border-white/10 bg-white/[0.02]">
         <div className="container-page flex flex-col items-center justify-between gap-6 py-10 lg:flex-row">
           <div>
-            <h3 className="font-display text-2xl font-extrabold sm:text-3xl">
+            <h3 className="font-display text-2xl font-extrabold text-white sm:text-3xl">
               Ready to upgrade your workshop or facility?
             </h3>
-            <p className="mt-2 max-w-xl text-sm text-white/70">
+            <p className="mt-2 max-w-xl text-sm text-slate-300">
               Talk to our team about garage equipment, lifts, elevators and industrial machinery —
               we design, supply and install across Ethiopia.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a href="tel:+251115518267" className="inline-flex items-center justify-center gap-2 rounded-full bg-gigar-navy px-6 py-3 text-sm font-semibold text-white shadow-gigar-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-gigar-navyDark">
+            <a
+              href="tel:+251115518267"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-gigar-redHover px-6 py-3 text-sm font-bold text-white shadow-lg shadow-red-900/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-700"
+            >
               Call +251 115 51 82 67
             </a>
-            <Link to="/contact" className="btn-ghost">Get a Quote</Link>
+            <Link to="/contact" className="btn-ghost text-white border-white/25 hover:bg-white/15">
+              Get a Quote
+            </Link>
           </div>
         </div>
       </div>
 
-      {/* Mission / Vision / Values strip — added per user request */}
-      <div className="relative border-b border-white/10">
+      {/* Mission / Vision / Values strip */}
+      <div className="relative border-b border-white/10 bg-white/[0.01]">
         <div className="container-page grid gap-6 py-10 sm:grid-cols-3">
           <div>
-            <h4 className="text-sm font-bold uppercase tracking-[0.18em] text-gigar-gold">Our Vision</h4>
-            <p className="mt-2 text-sm leading-relaxed text-white/70">
+            <h4 className="text-sm font-black uppercase tracking-[0.18em] text-gigar-gold">Our Vision</h4>
+            <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
               To be Ethiopia's most trusted industrial equipment partner — setting the national benchmark for quality, safety and after-sales service.
             </p>
           </div>
           <div>
-            <h4 className="text-sm font-bold uppercase tracking-[0.18em] text-gigar-gold">Our Mission</h4>
-            <p className="mt-2 text-sm leading-relaxed text-white/70">
+            <h4 className="text-sm font-black uppercase tracking-[0.18em] text-gigar-gold">Our Mission</h4>
+            <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
               To import, supply and install world-class equipment with full local support — empowering workshops, facilities and businesses to operate at their best.
             </p>
           </div>
           <div>
-            <h4 className="text-sm font-bold uppercase tracking-[0.18em] text-gigar-gold">Our Values</h4>
-            <ul className="mt-2 space-y-2">
-              <li className="flex items-start gap-2 text-sm text-white/70">
+            <h4 className="text-sm font-black uppercase tracking-[0.18em] text-gigar-gold">Our Values</h4>
+            <ul className="mt-2.5 space-y-2">
+              <li className="flex items-start gap-2 text-sm text-slate-300">
                 <FiCheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-gigar-gold" />
                 Quality First — equipment that meets international safety standards
               </li>
-              <li className="flex items-start gap-2 text-sm text-white/70">
+              <li className="flex items-start gap-2 text-sm text-slate-300">
                 <FiCheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-gigar-gold" />
                 Customer Success — measured by long-term satisfaction, not single transactions
               </li>
-              <li className="flex items-start gap-2 text-sm text-white/70">
+              <li className="flex items-start gap-2 text-sm text-slate-300">
                 <FiCheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-gigar-gold" />
                 Technical Excellence — certified engineers continuously trained on latest technology
               </li>
-              <li className="flex items-start gap-2 text-sm text-white/70">
+              <li className="flex items-start gap-2 text-sm text-slate-300">
                 <FiCheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-gigar-gold" />
                 After-Sales Commitment — every installation backed by warranty and support
               </li>
@@ -118,21 +123,26 @@ export default function Footer() {
         {/* Brand */}
         <div>
           <motion.img
-            src="/logo.png" alt="Gigar Trading logo"
+            src="/logo.png"
+            alt="Gigar Trading logo"
             className="h-16 w-auto"
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           />
-          <p className="mt-4 text-sm leading-relaxed text-white/70">
+          <p className="mt-4 text-sm leading-relaxed text-slate-300">
             Gigar Trading & Technical Center has been Ethiopia's trusted supplier of garage
             equipment, lifts and industrial machinery since 1985 E.C. — importing world-class brands
             with full local installation and after-sales support.
           </p>
           <div className="mt-5 flex items-center gap-2">
             {[FiFacebook, FiTwitter, FiLinkedin, FiYoutube].map((Icon, i) => (
-              <a key={i} href="#" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-all hover:bg-gigar-navy hover:scale-110">
+              <a
+                key={i}
+                href="#"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition-all hover:bg-gigar-redHover hover:scale-110"
+              >
                 <Icon className="h-4 w-4" />
               </a>
             ))}
@@ -141,8 +151,8 @@ export default function Footer() {
 
         {/* Services */}
         <div>
-          <h4 className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-gigar-gold">Our Services</h4>
-          <ul className="space-y-2 text-sm text-white/70">
+          <h4 className="mb-4 text-sm font-black uppercase tracking-[0.18em] text-gigar-gold">Our Services</h4>
+          <ul className="space-y-2 text-sm text-slate-300">
             {SERVICE_LINKS.map((s) => (
               <li key={s}>
                 <Link to="/services" className="inline-flex items-center gap-2 hover:text-white hover:translate-x-1 transition-all">
@@ -155,15 +165,15 @@ export default function Footer() {
 
         {/* Company */}
         <div>
-          <h4 className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-gigar-gold">Company</h4>
-          <ul className="space-y-2 text-sm text-white/70">
+          <h4 className="mb-4 text-sm font-black uppercase tracking-[0.18em] text-gigar-gold">Company</h4>
+          <ul className="space-y-2 text-sm text-slate-300">
             {COMPANY_LINKS.map((c) => (
               <li key={c.to}>
                 <Link to={c.to} className="hover:text-white hover:translate-x-1 transition-all">{c.label}</Link>
               </li>
             ))}
           </ul>
-          <h4 className="mb-3 mt-6 text-sm font-bold uppercase tracking-[0.18em] text-gigar-gold">Newsletter</h4>
+          <h4 className="mb-3 mt-6 text-sm font-black uppercase tracking-[0.18em] text-gigar-gold">Newsletter</h4>
           <form onSubmit={subscribe} className="flex gap-2">
             <input
               type="email"
@@ -172,13 +182,13 @@ export default function Footer() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Your email"
               disabled={subscribing}
-              className="flex-1 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm text-white placeholder:text-white/50 focus:border-gigar-gold focus:outline-none disabled:opacity-60"
+              className="flex-1 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm text-white placeholder:text-slate-400 focus:border-gigar-gold focus:outline-none disabled:opacity-60"
             />
             <button
               type="submit"
               disabled={subscribing}
               title="Subscribe"
-              className="rounded-full bg-gigar-navy p-2.5 transition-colors hover:bg-gigar-navyDark disabled:opacity-60"
+              className="rounded-full bg-gigar-gold px-3.5 py-2.5 font-bold text-gigar-navyDark transition-colors hover:bg-yellow-400 disabled:opacity-60"
             >
               <FiSend className="h-4 w-4" />
             </button>
@@ -187,8 +197,8 @@ export default function Footer() {
 
         {/* Contact */}
         <div>
-          <h4 className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-gigar-gold">Get in Touch</h4>
-          <ul className="space-y-3 text-sm text-white/70">
+          <h4 className="mb-4 text-sm font-black uppercase tracking-[0.18em] text-gigar-gold">Get in Touch</h4>
+          <ul className="space-y-3 text-sm text-slate-300">
             <li className="flex items-start gap-3">
               <FiMapPin className="mt-0.5 h-4 w-4 text-gigar-gold" />
               <span>Ledeta St, Addis Ababa, Ethiopia</span>
@@ -210,8 +220,8 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="relative border-t border-white/10">
-        <div className="container-page flex flex-col items-center justify-between gap-4 py-6 text-xs text-white/60 sm:flex-row">
+      <div className="relative border-t border-white/10 bg-black/20">
+        <div className="container-page flex flex-col items-center justify-between gap-4 py-6 text-xs text-slate-400 sm:flex-row">
           <p>© {new Date().getFullYear()} Gigar Trading & Technical Center. All rights reserved.</p>
           <button
             onClick={scrollTop}
