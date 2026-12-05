@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { FiArrowRight, FiArrowLeft, FiChevronRight, FiZap } from 'react-icons/fi'
 import { publicApi } from '../api/client'
+import { getMediaPath } from '../utils/format'
 import SmartImage from './SmartImage'
 
 const AUTOPLAY_MS = 9000   // longer than image-only so video slides have time to play
@@ -190,14 +191,14 @@ export default function HeroCarousel() {
                     el.defaultMuted = true
                   }
                 }}
-                src={current.video_url}
+                src={getMediaPath(current.video_url)}
                 className="h-full w-full object-cover"
                 autoPlay
                 muted
                 loop
                 playsInline
                 preload="auto"
-                poster={current.image_url || current.video_poster}
+                poster={getMediaPath(current.image_url || current.video_poster)}
                 onLoadedData={(e) => {
                   if (!paused) {
                     e.currentTarget.muted = true
@@ -205,11 +206,11 @@ export default function HeroCarousel() {
                   }
                 }}
               >
-                <source src={current.video_url} type="video/mp4" />
+                <source src={getMediaPath(current.video_url)} type="video/mp4" />
               </video>
             ) : (
               <SmartImage
-                src={current.image_url}
+                src={getMediaPath(current.image_url)}
                 alt={current.title}
                 fallbackSeed={`gigar-carousel-${current.id}`}
                 className="h-full w-full object-cover"

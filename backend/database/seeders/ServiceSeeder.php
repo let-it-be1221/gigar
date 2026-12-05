@@ -18,7 +18,7 @@ class ServiceSeeder extends Seeder
                 'title'        => 'Equipment Supply & Installation',
                 'tagline'      => 'Importing & commissioning world-class equipment',
                 'description'  => 'Gigar Trading imports and professionally installs a complete portfolio of industrial equipment — BendPak car lifts, building elevators & escalators, OMIA paint booths, VTEQ vehicle test lanes, Fujitsu air conditioners and LGS duty washing machines. Every project includes site survey, supply, installation, commissioning and operator training.',
-                'cover_image'  => 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=1200&q=80&auto=format&fit=crop',
+                'cover_image'  => 'https://images.pexels.com/photos/7019609/pexels-photo-7019609.jpeg?auto=compress&cs=tinysrgb&w=1200',
                 'highlights'   => [
                     'Authorized distributor of BendPak, Fujitsu, OMIA, VTEQ and Electrolux',
                     'Full turnkey installation by certified technicians',
@@ -37,7 +37,7 @@ class ServiceSeeder extends Seeder
                 'title'        => 'Preventive & Emergency Maintenance',
                 'tagline'      => 'Certified technicians, 24/7 support',
                 'description'  => 'Annual maintenance contracts (AMC) and 24/7 emergency call-out support for every installation. Our certified technicians perform scheduled preventive maintenance, safety inspections, parts replacement and breakdown repairs — minimizing downtime and extending equipment lifespan.',
-                'cover_image'  => 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80&auto=format&fit=crop',
+                'cover_image'  => 'https://images.pexels.com/photos/3855223/pexels-photo-3855223.jpeg?auto=compress&cs=tinysrgb&w=1200',
                 'highlights'   => [
                     'Annual Maintenance Contracts (AMC) with fixed response times',
                     '24/7 emergency breakdown call-out across Addis Ababa',
@@ -58,7 +58,7 @@ class ServiceSeeder extends Seeder
                 'title'        => 'Workshop & Facility Design Consultancy',
                 'tagline'      => 'Engineered from day one',
                 'description'  => 'Our engineers help you plan, design and optimize your workshop or facility before you buy. We provide load calculations, equipment sizing, layout design, capacity planning and project cost analysis — ensuring you invest in the right equipment the first time.',
-                'cover_image'  => 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80&auto=format&fit=crop',
+                'cover_image'  => 'https://images.pexels.com/photos/6615086/pexels-photo-6615086.jpeg?auto=compress&cs=tinysrgb&w=1200',
                 'highlights'   => [
                     'Workshop layout & equipment sizing consultancy',
                     'Elevator load & traffic analysis for buildings',
@@ -79,7 +79,7 @@ class ServiceSeeder extends Seeder
                 'title'        => 'Vehicle Inspection Test',
                 'tagline'      => 'VTEQ test lanes, certified reports',
                 'description'  => 'Gigar Trading operates complete VTEQ vehicle test lanes for government and private inspection centers across Ethiopia. Our certified inspectors run brake, suspension, side-slip and headlight alignment tests for commercial fleets, pre-purchase assessments and annual recertifications — issuing government-compliant inspection reports on every vehicle.',
-                'cover_image'  => 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=1200&q=80&auto=format&fit=crop',
+                'cover_image'  => 'https://images.unsplash.com/photo-1613214149922-f1809c99b414?w=1200&q=80&auto=format&fit=crop',
                 'highlights'   => [
                     'Complete VTEQ vehicle test lane operation',
                     'Brake, suspension, side-slip & headlight alignment testing',

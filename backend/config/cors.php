@@ -17,20 +17,21 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => [
+    'allowed_origins' => array_values(array_unique(array_filter([
         // Local dev
         'http://localhost:5173',
         'http://localhost:3000',
         'http://127.0.0.1:5173',
         'http://127.0.0.1:3000',
-        // Production domains
+        // Dynamic domain from .env (FRONTEND_URL / APP_URL)
+        rtrim((string) env('FRONTEND_URL', ''), '/'),
+        rtrim((string) env('APP_URL', ''), '/'),
+        // Known production domains
         'https://hamertecnology.com.et',
         'https://www.hamertecnology.com.et',
-        'http://hamertecnology.com.et',
-        'http://www.hamertecnology.com.et',
         'https://gigartrading.com',
         'https://www.gigartrading.com',
-    ],
+    ]))),
 
     // SAST FIX (CWE-942): Removed wildcard patterns for *.vercel.app and
     // *.ngrok.app — these allowed ANYONE to deploy a Vercel/ngrok project

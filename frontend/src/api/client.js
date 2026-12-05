@@ -1,7 +1,10 @@
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api'
-const PUBLIC_BASE_URL = import.meta.env.VITE_PUBLIC_BASE_URL || 'http://localhost:8000'
+const defaultApiBase = import.meta.env.DEV ? 'http://localhost:8000/api' : '/api'
+const defaultPublicBase = import.meta.env.DEV ? 'http://localhost:8000' : ''
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? defaultApiBase
+const PUBLIC_BASE_URL = import.meta.env.VITE_PUBLIC_BASE_URL ?? defaultPublicBase
 
 const api = axios.create({
   baseURL: API_BASE_URL,

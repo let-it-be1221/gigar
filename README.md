@@ -127,7 +127,7 @@ Then open **http://localhost:5173** 🎉
 |----------|--------------------------|
 | URL      | http://localhost:5173/login |
 | Email    | `admin@gigartrading.com` |
-| Password | `Gigar@2024!`            |
+| Password | Set `ADMIN_PASSWORD` in `backend/.env` (or auto-generated when running `AdminUserSeeder`) |
 
 > Change these by editing the `ADMIN_*` variables in `backend/.env` and re-running `php artisan db:seed --class=AdminUserSeeder`.
 

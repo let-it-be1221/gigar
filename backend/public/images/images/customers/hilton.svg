@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="200" height="120">
+  <rect width="200" height="120" rx="16" fill="#0c1b33"/>
+  <path d="M100 24 L107 38 L122 39 L110 50 L114 65 L100 56 L86 65 L90 50 L78 39 L93 38 Z" fill="#c99738" opacity="0.25"/>
+  <text x="100" y="62" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="28" font-weight="900" fill="#c99738" text-anchor="middle" letter-spacing="3">HILTON</text>
+  <text x="100" y="80" font-family="Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="2" opacity="0.9">ADDIS ABABA</text>
+  <line x1="60" y1="92" x2="140" y2="92" stroke="#c99738" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

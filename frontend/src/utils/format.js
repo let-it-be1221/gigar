@@ -1,3 +1,5 @@
+import { PUBLIC_BASE_URL } from '../api/client'
+
 export function formatDate(input, opts = {}) {
   if (!input) return ''
   const d = new Date(input)
@@ -28,7 +30,12 @@ export function truncate(text, n = 140) {
 
 export function getMediaPath(url) {
   if (!url) return ''
-  return url.startsWith('http') ? url : `${import.meta.env.VITE_PUBLIC_BASE_URL || 'http://localhost:8000'}/storage/${url.replace(/^\/+/, '')}`
+  // Rewrite accidental local-dev storage URLs so uploaded media resolves on any deployed domain
+  const localMatch = url.match(/^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\/storage\/(.+)$/i)
+  const clean = localMatch ? localMatch[1] : url
+  if (clean.startsWith('http://') || clean.startsWith('https://')) return clean
+  if (clean.startsWith('/storage/')) return `${PUBLIC_BASE_URL}${clean}`
+  return `${PUBLIC_BASE_URL}/storage/${clean.replace(/^\/+/, '')}`
 }
 
 export function toYoutubeEmbedUrl(url) {

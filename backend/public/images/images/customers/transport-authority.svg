@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="200" height="120">
+  <rect width="200" height="120" rx="16" fill="#132a13"/>
+  <path d="M100 20 L122 30 L122 55 Q100 75 100 75 Q78 55 78 55 L78 30 Z" fill="#ecf39e" stroke="#31572c" stroke-width="2"/>
+  <circle cx="100" cy="42" r="8" fill="#31572c"/>
+  <path d="M96 42 L100 36 L104 42 L100 48 Z" fill="#ecf39e"/>
+  <text x="100" y="92" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="1">TRANSPORT AUTH.</text>
+  <text x="100" y="106" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" fill="#ecf39e" text-anchor="middle" letter-spacing="1.5">FEDERAL DEMOCRATIC OF ETHIOPIA</text>
+</svg>
