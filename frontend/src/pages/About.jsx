@@ -23,8 +23,8 @@ export default function About() {
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-gigar-navy py-20 text-white lg:py-28">
         <div className="absolute inset-0 -z-10">
-          <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1600&q=80&auto=format&fit=crop" alt="" className="h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
+          <img src="https://images.pexels.com/photos/5506047/pexels-photo-5506047.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20" />
         </div>
         <div className="container-page relative">
           <AnimatedSection>
@@ -77,18 +77,18 @@ export default function About() {
           <AnimatedSection delay={0.2}>
             <div className="grid grid-cols-2 gap-4">
               <motion.img
-                src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=600&q=80&auto=format&fit=crop"
+                src="https://images.pexels.com/photos/7019609/pexels-photo-7019609.jpeg?auto=compress&cs=tinysrgb&w=800"
                 alt="Workshop" className="col-span-2 h-64 w-full rounded-2xl object-cover shadow-gigar-soft"
                 whileHover={{ scale: 1.02 }}
               />
               <motion.img
-                src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&q=80&auto=format&fit=crop"
+                src="https://images.pexels.com/photos/3855223/pexels-photo-3855223.jpeg?auto=compress&cs=tinysrgb&w=600"
                 alt="Equipment" className="h-40 w-full rounded-xl object-cover shadow-gigar-soft"
                 whileHover={{ scale: 1.02 }}
               />
               <motion.img
-                src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=400&q=80&auto=format&fit=crop"
-                alt="Vehicle test" className="h-40 w-full rounded-xl object-cover shadow-gigar-soft"
+                src="https://images.pexels.com/photos/34636185/pexels-photo-34636185.jpeg?auto=compress&cs=tinysrgb&w=600"
+                alt="Fuel & lubrication dispensers" className="h-40 w-full rounded-xl object-cover shadow-gigar-soft"
                 whileHover={{ scale: 1.02 }}
               />
             </div>

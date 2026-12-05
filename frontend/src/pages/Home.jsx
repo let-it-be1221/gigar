@@ -69,9 +69,10 @@ const BRAND_LOGOS = [
 
 // Sample service line cover images — admin can swap by editing this map.
 const SERVICE_IMAGES = {
-  'supplying-and-installing': 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=800&q=80&auto=format&fit=crop',
-  'maintenance-service': 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80&auto=format&fit=crop',
-  'technical-consultancy': 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=800&q=80&auto=format&fit=crop',
+  'supplying-and-installing': 'https://images.pexels.com/photos/7019609/pexels-photo-7019609.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'maintenance-service': 'https://images.pexels.com/photos/3855223/pexels-photo-3855223.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'technical-consultancy': 'https://images.pexels.com/photos/6615086/pexels-photo-6615086.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'vehicle-inspection': 'https://images.unsplash.com/photo-1613214149922-f1809c99b414?w=800&q=80&auto=format&fit=crop',
 }
 
 // Sample product images — these match the products in the API catalog.
@@ -79,14 +80,18 @@ const SERVICE_IMAGES = {
 // each by editing this map or by updating PublicController::products() on
 // the backend. (No emoji icons per user request — text + image only.)
 const PRODUCT_IMAGES = {
-  'building-elevators': { image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80&auto=format&fit=crop' },
-  'building-lifts': { image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80&auto=format&fit=crop' },
-  'paint-booths': { image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80&auto=format&fit=crop' },
-  'vehicle-test-equipment': { image: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=800&q=80&auto=format&fit=crop' },
-  'facility-equipment': { image: 'https://images.unsplash.com/photo-1542362567-b07e54358753?w=800&q=80&auto=format&fit=crop' },
-  'car-lifts': { image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80&auto=format&fit=crop' },
-  'gps-speed-limit': { image: 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=800&q=80&auto=format&fit=crop' },
-  'heavy-equipment': { image: 'https://picsum.photos/seed/heavy-equipment/800/600' },
+  'building-elevators': { image: 'https://images.pexels.com/photos/34662315/pexels-photo-34662315.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'building-lifts': { image: 'https://images.pexels.com/photos/13005094/pexels-photo-13005094.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'escalators': { image: 'https://images.pexels.com/photos/29027880/pexels-photo-29027880.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'paint-booths': { image: 'https://images.pexels.com/photos/6870314/pexels-photo-6870314.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'vehicle-test-equipment': { image: 'https://images.pexels.com/photos/5506047/pexels-photo-5506047.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'facility-equipment': { image: 'https://images.pexels.com/photos/6471913/pexels-photo-6471913.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'car-lifts': { image: 'https://images.pexels.com/photos/7019609/pexels-photo-7019609.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'gps-speed-limit': { image: 'https://images.pexels.com/photos/6044782/pexels-photo-6044782.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'heavy-equipment': { image: 'https://images.pexels.com/photos/30751525/pexels-photo-30751525.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'fuel-dispensers': { image: 'https://images.pexels.com/photos/34636185/pexels-photo-34636185.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'power-products': { image: 'https://images.pexels.com/photos/35596450/pexels-photo-35596450.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'tools': { image: 'https://images.pexels.com/photos/3855223/pexels-photo-3855223.jpeg?auto=compress&cs=tinysrgb&w=800' },
 }
 
 export default function Home() {
@@ -206,7 +211,7 @@ export default function Home() {
               {services.map((s, i) => {
                 const img = s.cover_image
                   ? getMediaPath(s.cover_image)
-                  : (SERVICE_IMAGES[s.id] || `https://picsum.photos/seed/${s.id}/800/600`)
+                  : (SERVICE_IMAGES[s.id] || 'https://images.pexels.com/photos/5506047/pexels-photo-5506047.jpeg?auto=compress&cs=tinysrgb&w=800')
                 return (
                   <motion.div
                     key={s.id || s.title}
@@ -289,7 +294,7 @@ export default function Home() {
           ) : products.length === 0 ? null : (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {products.slice(0, 8).map((p, i) => {
-                const imgMeta = PRODUCT_IMAGES[p.id] || { image: `https://picsum.photos/seed/${p.id}/600/450` }
+                const imgMeta = PRODUCT_IMAGES[p.id] || { image: 'https://images.pexels.com/photos/5506047/pexels-photo-5506047.jpeg?auto=compress&cs=tinysrgb&w=800' }
                 const img = p.cover_image ? getMediaPath(p.cover_image) : imgMeta.image
                 const cs = custStats[p.id] || { clients: 0, units: 0 }
                 return (
@@ -378,20 +383,20 @@ export default function Home() {
           <AnimatedSection delay={0.2}>
             <div className="grid grid-cols-2 gap-4">
               <SmartImage
-                src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=600&q=80&auto=format&fit=crop"
-                alt="Modern building with elevator shaft"
+                src="https://images.pexels.com/photos/34662315/pexels-photo-34662315.jpeg?auto=compress&cs=tinysrgb&w=800"
+                alt="Modern building passenger elevator"
                 fallbackSeed="about-building"
                 className="col-span-2 h-64 w-full rounded-2xl object-cover shadow-gigar-soft transition-transform duration-500 hover:scale-[1.02]"
               />
               <SmartImage
-                src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&q=80&auto=format&fit=crop"
-                alt="BendPak car lifts"
+                src="https://images.pexels.com/photos/7019609/pexels-photo-7019609.jpeg?auto=compress&cs=tinysrgb&w=600"
+                alt="BendPak car lifts & garage equipment"
                 fallbackSeed="about-equipment"
                 className="h-40 w-full rounded-xl object-cover shadow-gigar-soft transition-transform duration-500 hover:scale-[1.02]"
               />
               <SmartImage
-                src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=400&q=80&auto=format&fit=crop"
-                alt="Vehicle test equipment"
+                src="https://images.pexels.com/photos/34636185/pexels-photo-34636185.jpeg?auto=compress&cs=tinysrgb&w=600"
+                alt="Fuel dispensers & lubrication systems"
                 fallbackSeed="about-test"
                 className="h-40 w-full rounded-xl object-cover shadow-gigar-soft transition-transform duration-500 hover:scale-[1.02]"
               />

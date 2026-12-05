@@ -39,8 +39,8 @@ export default function Contact() {
     <>
       <section className="relative isolate overflow-hidden bg-gigar-navy py-20 text-white lg:py-28">
         <div className="absolute inset-0 -z-10">
-          <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1600&q=80&auto=format&fit=crop" alt="" className="h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
+          <img src="https://images.pexels.com/photos/6285147/pexels-photo-6285147.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" className="h-full w-full object-cover object-top" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20" />
         </div>
         <div className="container-page relative">
           <AnimatedSection>

@@ -198,6 +198,8 @@ class PostController extends Controller
         $serviceCount  = \App\Models\Service::count();
         $userCount     = \App\Models\User::count();
         $activeUsers   = \App\Models\User::where('status', 'active')->count();
+        $msgCount      = \App\Models\ContactMessage::count();
+        $unreadCount   = \App\Models\ContactMessage::where('is_read', false)->count();
 
         return response()->json([
             'total_posts'      => Post::count(),
@@ -208,6 +210,8 @@ class PostController extends Controller
             'customers'        => $customerCount,
             'products'         => $productCount,
             'services'         => $serviceCount,
+            'contact_messages' => $msgCount,
+            'unread_messages'  => $unreadCount,
             'total_users'      => $userCount,
             'active_users'     => $activeUsers,
             'recent_posts'     => Post::latest()->limit(5)->get(['id', 'title', 'status', 'is_featured', 'created_at']),

@@ -3,13 +3,14 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\ContactMessage;
 use App\Models\Customer;
 use App\Models\Post;
 use App\Models\Product;
 use App\Models\Service;
+use App\Services\MailConfigService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Mail;
 
 class PublicController extends Controller
 {
@@ -227,31 +228,42 @@ class PublicController extends Controller
             'message' => ['required', 'string', 'max:5000'],
         ]);
 
+        // Persist message to the database first so enquiries are never lost.
+        $contactMessage = ContactMessage::create([
+            'name'    => $data['name'],
+            'email'   => $data['email'],
+            'phone'   => $data['phone'] ?? null,
+            'subject' => $data['subject'] ?? null,
+            'message' => $data['message'],
+            'is_read' => false,
+        ]);
+
         // SAST FIX (CWE-532): Log only non-sensitive fields (name + subject),
         // NOT the email, phone, or message body which are PII.
         logger()->info('Contact form submission', [
+            'id'      => $contactMessage->id,
             'name'    => $data['name'],
             'subject' => $data['subject'] ?? '(none)',
         ]);
 
-        // Try to send mail (silently no-op if mail driver is `log`)
-        try {
-            $recipient = env('CONTACT_RECIPIENT_EMAIL', env('MAIL_FROM_ADDRESS', 'info@gigartrading.com'));
+        // Send using dynamic admin-configured recipients and SMTP settings.
+        $body = "New contact message from {$data['name']} ({$data['email']})\n\n"
+            . 'Phone: ' . ($data['phone'] ?? 'n/a') . "\n"
+            . 'Subject: ' . ($data['subject'] ?? 'n/a') . "\n\n"
+            . $data['message'];
 
-            Mail::raw(
-                "New contact message from {$data['name']} ({$data['email']})\n\n"
-                . "Phone: " . ($data['phone'] ?? 'n/a') . "\n"
-                . "Subject: " . ($data['subject'] ?? 'n/a') . "\n\n"
-                . $data['message'],
-                function ($m) use ($data, $recipient) {
-                    $m->to($recipient)
-                        ->subject('New website enquiry: ' . ($data['subject'] ?? 'Contact'))
-                        ->replyTo($data['email'], $data['name']);
-                }
-            );
-        } catch (\Throwable $e) {
-            // ignore mail errors in dev
-        }
+        $mailResult = MailConfigService::sendNotification(
+            'New website enquiry: ' . ($data['subject'] ?? 'Contact'),
+            $body,
+            $data['email'],
+            $data['name']
+        );
+
+        $contactMessage->update([
+            'mail_sent'           => $mailResult['sent'],
+            'mail_error'          => $mailResult['error'],
+            'recipients_snapshot' => $mailResult['recipients'],
+        ]);
 
         return response()->json(['message' => 'Thank you for contacting us. We will reply within 24 hours.']);
     }
@@ -280,18 +292,11 @@ class PublicController extends Controller
         // log a truncated/hashed version to avoid storing PII in logs.
         logger()->info('Newsletter signup', ['email_hash' => sha1($normalizedEmail)]);
 
-        try {
-            Mail::raw(
-                "New newsletter signup: {$data['email']}",
-                function ($m) use ($data) {
-                    $m->to('info@gigartrading.com')
-                        ->subject('New newsletter subscriber')
-                        ->replyTo($data['email']);
-                }
-            );
-        } catch (\Throwable $e) {
-            // ignore mail errors in dev
-        }
+        MailConfigService::sendNotification(
+            'New newsletter subscriber',
+            "New newsletter signup: {$normalizedEmail}",
+            $normalizedEmail
+        );
 
         return response()->json(['message' => 'Thanks for subscribing! Watch your inbox for updates.']);
     }

@@ -22,6 +22,7 @@ const AdminPostEditor     = lazy(() => import('./pages/admin/PostEditor'))
 const AdminCarouselManager = lazy(() => import('./pages/admin/CarouselManager'))
 const AdminCustomerManager = lazy(() => import('./pages/admin/CustomerManager'))
 const AdminCatalogManager  = lazy(() => import('./pages/admin/CatalogManager'))
+const AdminEmailMessages   = lazy(() => import('./pages/admin/EmailMessagesManager'))
 const AdminUserManager     = lazy(() => import('./pages/admin/UserManager'))
 
 export default function App() {
@@ -38,6 +39,7 @@ export default function App() {
       <Route path="/admin/carousel" element={<ProtectedRoute><Suspense fallback={<PageFallback />}><AdminCarouselManager /></Suspense></ProtectedRoute>} />
       <Route path="/admin/customers" element={<ProtectedRoute><Suspense fallback={<PageFallback />}><AdminCustomerManager /></Suspense></ProtectedRoute>} />
       <Route path="/admin/catalog" element={<ProtectedRoute><Suspense fallback={<PageFallback />}><AdminCatalogManager /></Suspense></ProtectedRoute>} />
+      <Route path="/admin/messages" element={<ProtectedRoute><Suspense fallback={<PageFallback />}><AdminEmailMessages /></Suspense></ProtectedRoute>} />
       <Route path="/admin/users" element={<ProtectedRoute requireAdmin><Suspense fallback={<PageFallback />}><AdminUserManager /></Suspense></ProtectedRoute>} />
 
       {/* Public website pages with standard Layout (Navbar + Page + Footer) */}

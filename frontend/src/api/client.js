@@ -121,4 +121,14 @@ export const adminApi = {
   updateService: (id, data) => api.put(`/admin/services/${id}`, data),
   deleteService: (id) => api.delete(`/admin/services/${id}`),
   toggleService: (id) => api.post(`/admin/services/${id}/toggle`),
+
+  // Contact Messages Inbox & Email Configuration
+  listMessages: (params = {}) => api.get('/admin/messages', { params }),
+  markAllMessagesRead: () => api.post('/admin/messages/read-all'),
+  toggleMessageRead: (id) => api.post(`/admin/messages/${id}/read`),
+  resendMessage: (id) => api.post(`/admin/messages/${id}/resend`),
+  deleteMessage: (id) => api.delete(`/admin/messages/${id}`),
+  getEmailSettings: () => api.get('/admin/email-settings'),
+  updateEmailSettings: (data) => api.put('/admin/email-settings', data),
+  sendTestEmail: (data) => api.post('/admin/email-settings/test', data),
 }

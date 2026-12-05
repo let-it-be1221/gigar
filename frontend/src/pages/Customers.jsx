@@ -31,22 +31,22 @@ const SECTOR_TABS = [
       {
         name: 'Governmental Organizations',
         items: 'Federal ministries, regional bureaus, municipal authorities, public infrastructure agencies, and public utility enterprises.',
-        image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80&auto=format&fit=crop',
+        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80&auto=format&fit=crop',
       },
       {
         name: 'Defense & Security Forces',
         items: 'National defense forces, federal and regional police, correctional facilities, and emergency management agencies.',
-        image: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600&q=80&auto=format&fit=crop',
+        image: 'https://images.pexels.com/photos/8482551/pexels-photo-8482551.jpeg?auto=compress&cs=tinysrgb&w=600',
       },
       {
         name: 'Public Educational Institutions',
         items: 'State universities, vocational training colleges (TVETs), and public research institutes.',
-        image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80&auto=format&fit=crop',
+        image: 'https://images.pexels.com/photos/5506047/pexels-photo-5506047.jpeg?auto=compress&cs=tinysrgb&w=600',
       },
       {
         name: 'State-Owned Enterprises (SOEs)',
         items: 'National transport/aviation corporations, public telecom operators, state commercial banks, and industrial park development corporations.',
-        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80&auto=format&fit=crop',
+        image: 'https://images.pexels.com/photos/35596450/pexels-photo-35596450.jpeg?auto=compress&cs=tinysrgb&w=600',
       },
     ],
   },
@@ -59,7 +59,7 @@ const SECTOR_TABS = [
       {
         name: 'Diplomatic Communities',
         items: 'Foreign embassies, consulates, bilateral trade missions, and diplomatic staff residences.',
-        image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&q=80&auto=format&fit=crop',
+        image: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&q=80&auto=format&fit=crop',
       },
       {
         name: 'International Organizations',
@@ -69,7 +69,7 @@ const SECTOR_TABS = [
       {
         name: 'Non-Governmental Organizations (NGOs)',
         items: 'International NGOs (INGOs), local civil society organizations (CSOs), humanitarian aid foundations, and charitable trusts.',
-        image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80&auto=format&fit=crop',
+        image: 'https://images.pexels.com/photos/6285147/pexels-photo-6285147.jpeg?auto=compress&cs=tinysrgb&w=600',
       },
     ],
   },
@@ -87,7 +87,7 @@ const SECTOR_TABS = [
       {
         name: 'Hospitality & Leisure Industry',
         items: 'Star-rated hotels, resorts, lodges, banquet venues, commercial restaurants, and recreation centers.',
-        image: 'https://images.unsplash.com/photo-1542362567-b07e54358753?w=600&q=80&auto=format&fit=crop',
+        image: 'https://images.pexels.com/photos/3011575/pexels-photo-3011575.jpeg?auto=compress&cs=tinysrgb&w=600',
       },
       {
         name: 'Healthcare & Medical Facilities',
@@ -97,17 +97,17 @@ const SECTOR_TABS = [
       {
         name: 'Automotive & Fleet Operators',
         items: 'Vehicle dealerships, commercial garage networks, logistics/freight companies, public transport operators, car rental agencies, and fleet managers.',
-        image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80&auto=format&fit=crop',
+        image: 'https://images.pexels.com/photos/7019609/pexels-photo-7019609.jpeg?auto=compress&cs=tinysrgb&w=600',
       },
       {
         name: 'Financial Institutions',
         items: 'Private commercial banks, insurance companies, microfinance institutions, and fintech headquarters.',
-        image: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=600&q=80&auto=format&fit=crop',
+        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80&auto=format&fit=crop',
       },
       {
         name: 'Retail & Supermarket Chains',
         items: 'Department stores, hypermarkets, wholesale cash-and-carry centers, and dry-cleaning services.',
-        image: 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80&auto=format&fit=crop',
+        image: 'https://images.pexels.com/photos/29027880/pexels-photo-29027880.jpeg?auto=compress&cs=tinysrgb&w=600',
       },
     ],
   },
@@ -120,22 +120,22 @@ const SECTOR_TABS = [
       {
         name: 'Manufacturing & Industrial Plants',
         items: 'Agro-processing factories, textile and garment mills, chemical plants, metal processing facilities, and bottling plants.',
-        image: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=600&q=80&auto=format&fit=crop',
+        image: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=600&q=80&auto=format&fit=crop',
       },
       {
         name: 'Construction & Engineering Contractors',
         items: 'General EPC (Engineering, Procurement, and Construction) contractors, MEP (Mechanical, Electrical, and Plumbing) subcontractors, civil engineering firms, and architectural consultancies.',
-        image: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80&auto=format&fit=crop',
+        image: 'https://images.pexels.com/photos/6285147/pexels-photo-6285147.jpeg?auto=compress&cs=tinysrgb&w=600',
       },
       {
         name: 'Mining & Energy Projects',
         items: 'Mining operations, cement plants, solar and thermal energy projects, and power generation sub-stations.',
-        image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&auto=format&fit=crop',
+        image: 'https://images.pexels.com/photos/35596450/pexels-photo-35596450.jpeg?auto=compress&cs=tinysrgb&w=600',
       },
       {
         name: 'Logistics & Freight Services',
         items: 'Dry ports, warehousing complexes, cold-chain storage facilities, and freight forwarding hubs.',
-        image: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=600&q=80&auto=format&fit=crop',
+        image: 'https://images.pexels.com/photos/29491416/pexels-photo-29491416.jpeg?auto=compress&cs=tinysrgb&w=600',
       },
     ],
   },
@@ -148,12 +148,12 @@ const SECTOR_TABS = [
       {
         name: 'High-Net-Worth Individuals (HNWIs)',
         items: 'Luxury homeowners buying private villas, residential lifts, home stair lifts, or high-end standby power generators.',
-        image: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=600&q=80&auto=format&fit=crop',
+        image: 'https://images.pexels.com/photos/40211701/pexels-photo-40211701.jpeg?auto=compress&cs=tinysrgb&w=600',
       },
       {
         name: 'General Household Consumers',
         items: 'Individual retail customers purchasing small residential appliances, basic maintenance parts, or car wash services.',
-        image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80&auto=format&fit=crop',
+        image: 'https://images.pexels.com/photos/13005094/pexels-photo-13005094.jpeg?auto=compress&cs=tinysrgb&w=600',
       },
     ],
   },
@@ -166,12 +166,12 @@ const SECTOR_TABS = [
       {
         name: 'Distributors & Resellers',
         items: 'Equipment dealers, regional stockists, and retail spare-parts traders.',
-        image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80&auto=format&fit=crop',
+        image: 'https://images.pexels.com/photos/34636185/pexels-photo-34636185.jpeg?auto=compress&cs=tinysrgb&w=600',
       },
       {
         name: 'Consultants & System Integrators',
         items: 'Architectural design firms, MEP engineering consultants, and technical procurement agencies buying on behalf of end-users.',
-        image: 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80&auto=format&fit=crop',
+        image: 'https://images.pexels.com/photos/5582590/pexels-photo-5582590.jpeg?auto=compress&cs=tinysrgb&w=600',
       },
     ],
   },
@@ -214,7 +214,7 @@ export default function Customers() {
       <section className="relative isolate overflow-hidden bg-gigar-navy py-20 text-white lg:py-28">
         <div className="absolute inset-0 -z-10">
           <SmartImage
-            src="https://images.unsplash.com/photo-1542362567-b07e54358753?w=1600&q=80&auto=format&fit=crop"
+            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&q=80&auto=format&fit=crop"
             alt="" className="h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />

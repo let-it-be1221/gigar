@@ -40,7 +40,7 @@ const MAINTENANCE_HIGHLIGHTS = [
   'Quarterly service reports + performance metrics',
 ]
 const MAINTENANCE_DESC = 'Annual maintenance contracts (AMC) and 24/7 emergency call-out support for every installation. Our certified technicians perform scheduled preventive maintenance, safety inspections, parts replacement and breakdown repairs — minimizing downtime and extending equipment lifespan.'
-const MAINTENANCE_IMAGE = 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80&auto=format&fit=crop'
+const MAINTENANCE_IMAGE = 'https://images.pexels.com/photos/3855223/pexels-photo-3855223.jpeg?auto=compress&cs=tinysrgb&w=1200'
 
 const CONSULTANCY_HIGHLIGHTS = [
   'Workshop layout & equipment sizing consultancy',
@@ -51,7 +51,7 @@ const CONSULTANCY_HIGHLIGHTS = [
   'On-site engineering supervision',
 ]
 const CONSULTANCY_DESC = 'Our engineers help you plan, design and optimize your workshop or facility before you buy. We provide load calculations, equipment sizing, layout design, capacity planning and project cost analysis — ensuring you invest in the right equipment the first time.'
-const CONSULTANCY_IMAGE = 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80&auto=format&fit=crop'
+const CONSULTANCY_IMAGE = 'https://images.pexels.com/photos/6615086/pexels-photo-6615086.jpeg?auto=compress&cs=tinysrgb&w=1200'
 
 const VEHICLE_INSPECTION_HIGHLIGHTS = [
   'Complete VTEQ vehicle test lane operation',
@@ -62,18 +62,22 @@ const VEHICLE_INSPECTION_HIGHLIGHTS = [
   'Annual recertification for commercial vehicles',
 ]
 const VEHICLE_INSPECTION_DESC = 'Gigar Trading operates complete VTEQ vehicle test lanes for government and private inspection centers across Ethiopia. Our certified inspectors run brake, suspension, side-slip and headlight alignment tests for commercial fleets, pre-purchase assessments and annual recertifications — issuing government-compliant inspection reports on every vehicle.'
-const VEHICLE_INSPECTION_IMAGE = 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=1200&q=80&auto=format&fit=crop'
+const VEHICLE_INSPECTION_IMAGE = 'https://images.unsplash.com/photo-1613214149922-f1809c99b414?w=1200&q=80&auto=format&fit=crop'
 
 // Product images for the Products tab (mirrored from the old /products page)
 const PRODUCT_IMAGES = {
-  'building-elevators':       { image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80&auto=format&fit=crop' },
-  'building-lifts':           { image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80&auto=format&fit=crop' },
-  'paint-booths':            { image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80&auto=format&fit=crop' },
-  'vehicle-test-equipment':   { image: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=800&q=80&auto=format&fit=crop' },
-  'facility-equipment':       { image: 'https://images.unsplash.com/photo-1542362567-b07e54358753?w=800&q=80&auto=format&fit=crop' },
-  'car-lifts':               { image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80&auto=format&fit=crop' },
-  'gps-speed-limit':         { image: 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=800&q=80&auto=format&fit=crop' },
-  'heavy-equipment':         { image: 'https://picsum.photos/seed/heavy-equipment/800/600' },
+  'building-elevators':       { image: 'https://images.pexels.com/photos/34662315/pexels-photo-34662315.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'building-lifts':           { image: 'https://images.pexels.com/photos/13005094/pexels-photo-13005094.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'escalators':               { image: 'https://images.pexels.com/photos/29027880/pexels-photo-29027880.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'paint-booths':            { image: 'https://images.pexels.com/photos/6870314/pexels-photo-6870314.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'vehicle-test-equipment':   { image: 'https://images.pexels.com/photos/5506047/pexels-photo-5506047.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'facility-equipment':       { image: 'https://images.pexels.com/photos/6471913/pexels-photo-6471913.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'car-lifts':               { image: 'https://images.pexels.com/photos/7019609/pexels-photo-7019609.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'gps-speed-limit':         { image: 'https://images.pexels.com/photos/6044782/pexels-photo-6044782.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'heavy-equipment':         { image: 'https://images.pexels.com/photos/30751525/pexels-photo-30751525.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'fuel-dispensers':         { image: 'https://images.pexels.com/photos/34636185/pexels-photo-34636185.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'power-products':          { image: 'https://images.pexels.com/photos/35596450/pexels-photo-35596450.jpeg?auto=compress&cs=tinysrgb&w=800' },
+  'tools':                   { image: 'https://images.pexels.com/photos/3855223/pexels-photo-3855223.jpeg?auto=compress&cs=tinysrgb&w=800' },
 }
 
 // Default initial products catalog so page renders instantly without any loading spinner
@@ -85,7 +89,7 @@ const DEFAULT_PRODUCTS = [
     tagline: 'Traction, hydraulic & MRL elevator systems',
     description: 'Traction elevators for mid/high-rise buildings, hydraulic elevators for low-rise installations, and machine-room-less (MRL) elevators for modern commercial buildings. All systems include steel ropes, counterweights, regenerative drives and emergency backup.',
     long_description: 'Gigar Trading is renowned for importing high-quality building elevators and equipping them with professional installation teams. We have successfully installed elevators for government agencies and private commercial buildings across Ethiopia, with full traffic analysis, load calculations and 24/7 emergency call-out support. Every installation is backed by a multi-year Annual Maintenance Contract and genuine OEM spare parts inventory.',
-    cover_image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1200&q=80&auto=format&fit=crop',
+    cover_image: 'https://images.pexels.com/photos/34662315/pexels-photo-34662315.jpeg?auto=compress&cs=tinysrgb&w=1200',
     features: ['Traction (6+ floors)', 'Hydraulic (2-5 floors)', 'MRL systems', '24/7 emergency support'],
   },
   {
@@ -95,7 +99,7 @@ const DEFAULT_PRODUCTS = [
     tagline: 'Vertical mobility for any staircase',
     description: 'Stair lifts for elderly and mobility-impaired residents, curved and straight rail systems with custom 3D-measured rails. Includes seatbelts, obstruction sensors, swivel seats, battery backup and remote control call-and-send operation.',
     long_description: 'Gigar Trading supplies and installs stair lifts for residential and commercial buildings, restoring independent mobility for elderly and mobility-impaired residents. Every rail is custom 3D-measured to follow the exact geometry of your staircase — straight or curved, single-flight or multi-landing. Our team handles installation in a single day with no structural modifications, and every unit includes battery backup for power cuts, obstruction sensors, swivel seats and remote call-and-send operation.',
-    cover_image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80&auto=format&fit=crop',
+    cover_image: 'https://images.pexels.com/photos/13005094/pexels-photo-13005094.jpeg?auto=compress&cs=tinysrgb&w=1200',
     features: ['Straight-rail stair lifts', 'Curved-rail stair lifts', 'Battery backup', 'Same-day installation'],
   },
   {
@@ -105,7 +109,7 @@ const DEFAULT_PRODUCTS = [
     tagline: 'Dust-free, temperature-controlled spray booths',
     description: 'OMIA vehicle paint booths with advanced downdraft ventilation, precise temperature control (20-25°C) and humidity management for professional paint finishes. Full installation includes foundation, electrical, exhaust ducting and air-balance certification.',
     long_description: 'Gigar Trading supplies and installs OMIA paint booths for professional vehicle paint shops. Each booth features advanced downdraft ventilation that removes overspray and dust, precise temperature control (20-25°C) for optimal paint flow, and humidity management to eliminate defects. We handle the full installation — foundation preparation, electrical connections, exhaust ducting and final air-balance certification — so your booth is ready for production on day one. Every installation includes operator training and a preventive maintenance contract.',
-    cover_image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80&auto=format&fit=crop',
+    cover_image: 'https://images.pexels.com/photos/6870314/pexels-photo-6870314.jpeg?auto=compress&cs=tinysrgb&w=1200',
     features: ['Downdraft ventilation', 'Temperature control 20-25°C', 'Humidity management', 'Air-balance certification'],
   },
   {
@@ -115,7 +119,7 @@ const DEFAULT_PRODUCTS = [
     tagline: 'Air conditioning, washing machines & power systems',
     description: 'Fujitsu split, cassette and VRF air-conditioning systems, LGS duty washing machines for hotels/hospitals/laundromats, and complete facility equipment supply. Low water and energy consumption, with full preventive-maintenance contracts.',
     long_description: 'Gigar Trading equips hotels, hospitals, laundromats and office towers with the full spectrum of facility equipment — Fujitsu VRF and split air-conditioning systems, LGS heavy-duty industrial washing machines, backup generators and material-handling equipment. We design each installation around the customer\'s daily volume and energy budget, and back it with one annual maintenance contract that covers all equipment — simplified operations, lower total cost of ownership, and a single call-out number for everything.',
-    cover_image: 'https://images.unsplash.com/photo-1542362567-b07e54358753?w=1200&q=80&auto=format&fit=crop',
+    cover_image: 'https://images.pexels.com/photos/6471913/pexels-photo-6471913.jpeg?auto=compress&cs=tinysrgb&w=1200',
     features: ['Fujitsu VRF systems', 'Industrial washing machines', 'Energy efficient', 'Full AMC available'],
   },
   {
@@ -125,7 +129,7 @@ const DEFAULT_PRODUCTS = [
     tagline: 'Brake, suspension, side-slip & headlight testing',
     description: 'VTEQ vehicle test lanes for inspection centers — brake testers (per-wheel force + imbalance), suspension testers, side-slip plates and headlight aligners. Complete installation includes mechanical, electrical, software commissioning and operator training.',
     long_description: 'Gigar Trading supplies and installs complete VTEQ vehicle test lanes for government and private inspection centers. Each lane includes four core measurement stations — brake testers (per-wheel force and imbalance), suspension testers, side-slip plates and headlight aligners — integrated through a unified software platform. Our engineers handle the full installation: mechanical foundations, electrical connections, software commissioning and operator training. The result is a test lane that delivers international-standard measurement accuracy under continuous daily use, with annual recertification support.',
-    cover_image: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=1200&q=80&auto=format&fit=crop',
+    cover_image: 'https://images.pexels.com/photos/5506047/pexels-photo-5506047.jpeg?auto=compress&cs=tinysrgb&w=1200',
     features: ['Brake tester', 'Suspension tester', 'Side-slip plate', 'Headlight aligner'],
   },
 ]
@@ -146,7 +150,7 @@ const DEFAULT_SERVICES = [
     title: 'Equipment Supply & Installation',
     tagline: 'Importing & commissioning world-class equipment',
     description: 'Gigar Trading imports and professionally installs a complete portfolio of industrial equipment.',
-    cover_image: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=1200&q=80&auto=format&fit=crop',
+    cover_image: 'https://images.pexels.com/photos/7019609/pexels-photo-7019609.jpeg?auto=compress&cs=tinysrgb&w=1200',
     highlights: [],
   },
   {
@@ -297,7 +301,7 @@ export default function Services() {
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-gigar-navy py-16 text-white lg:py-20">
         <div className="absolute inset-0 -z-10">
-          <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=1600&q=80&auto=format&fit=crop" alt="" className="h-full w-full object-cover" />
+          <img src="https://images.pexels.com/photos/7019609/pexels-photo-7019609.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
         </div>
         <div className="container-page">
@@ -519,7 +523,7 @@ export default function Services() {
               </p>
               <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
                   {products.map((p, i) => {
-                    const imgMeta = PRODUCT_IMAGES[p.id] || { image: `https://picsum.photos/seed/${p.id}/600/450` }
+                    const imgMeta = PRODUCT_IMAGES[p.id] || { image: 'https://images.pexels.com/photos/5506047/pexels-photo-5506047.jpeg?auto=compress&cs=tinysrgb&w=800' }
                     const fallbackImg = imgMeta.image || imgMeta
                     const img = p.cover_image ? getMediaPath(p.cover_image) : fallbackImg
                     return (

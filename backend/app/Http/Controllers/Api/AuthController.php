@@ -109,8 +109,9 @@ class AuthController extends Controller
             ]
         );
 
-        // Attempt to send branded HTML email
+        // Attempt to send branded HTML email using current DB/SMTP settings
         try {
+            \App\Services\MailConfigService::apply();
             Mail::send([], [], function ($message) use ($user, $code) {
                 $html = "
                 <div style='font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 16px; background-color: #ffffff;'>

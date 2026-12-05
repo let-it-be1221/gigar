@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   FiFileText, FiEdit3, FiPlus, FiStar, FiTrendingUp,
-  FiCheckCircle, FiClock, FiArrowRight, FiGrid, FiImage, FiPackage, FiUsers, FiBriefcase,
+  FiCheckCircle, FiClock, FiArrowRight, FiGrid, FiImage, FiPackage, FiMail, FiUsers, FiBriefcase,
 } from 'react-icons/fi'
 import AdminShell from '../../components/AdminShell'
 import Loader from '../../components/Loader'
@@ -33,6 +33,7 @@ export default function AdminDashboard() {
     { label: 'Carousel Slides',    value: stats?.carousel_slides ?? 0,   icon: FiImage,        color: 'bg-indigo-600 text-white',    link: '/admin/carousel' },
     { label: 'Customers',          value: stats?.customers ?? 0,         icon: FiBriefcase,    color: 'bg-amber-700 text-white',     link: '/admin/customers' },
     { label: 'Products & Services', value: (stats?.products ?? 0) + (stats?.services ?? 0), icon: FiPackage, color: 'bg-teal-700 text-white', link: '/admin/catalog' },
+    { label: 'Contact Inbox',      value: stats?.unread_messages ? `${stats.unread_messages} new` : (stats?.contact_messages ?? 0), icon: FiMail, color: 'bg-rose-700 text-white', link: '/admin/messages' },
     ...(isAdmin ? [{ label: 'Team Accounts', value: stats?.total_users ?? 0, icon: FiUsers, color: 'bg-emerald-700 text-white', link: '/admin/users' }] : []),
   ]
 
@@ -78,6 +79,9 @@ export default function AdminDashboard() {
           </Link>
           <Link to="/admin/customers" className="btn-ghost !border-white/30 !bg-white/5 !text-white hover:!bg-white/10">
             <FiUsers /> Add Customer
+          </Link>
+          <Link to="/admin/messages" className="btn-ghost !border-white/30 !bg-white/5 !text-white hover:!bg-white/10">
+            <FiMail /> Messages & Email
           </Link>
         </div>
       </motion.div>

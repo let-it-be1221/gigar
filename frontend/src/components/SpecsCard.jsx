@@ -79,7 +79,7 @@ export default function SpecsCard() {
             {/* Motor image with caption */}
             <div className="relative h-56 overflow-hidden">
               <SmartImage
-                src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&q=80&auto=format&fit=crop"
+                src="https://images.pexels.com/photos/5506047/pexels-photo-5506047.jpeg?auto=compress&cs=tinysrgb&w=900"
                 alt="Elevator machine room with gearless PMSM motor"
                 fallbackSeed="elevator-motor"
                 className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
@@ -139,7 +139,7 @@ export default function SpecsCard() {
             {/* Elevator interior image */}
             <div className="relative h-56 overflow-hidden">
               <SmartImage
-                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&q=80&auto=format&fit=crop"
+                src="https://images.pexels.com/photos/34662315/pexels-photo-34662315.jpeg?auto=compress&cs=tinysrgb&w=900"
                 alt="Passengers in a modern elevator cabin"
                 fallbackSeed="elevator-interior"
                 className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"

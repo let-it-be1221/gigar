@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CarouselController;
+use App\Http\Controllers\Api\ContactMessageController;
 use App\Http\Controllers\Api\CustomerController;
+use App\Http\Controllers\Api\EmailSettingController;
 use App\Http\Controllers\Api\PostController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\PublicController;
@@ -110,6 +112,18 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     Route::put('/users/{id}', [UserController::class, 'update']);
     Route::delete('/users/{id}', [UserController::class, 'destroy']);
     Route::post('/users/{id}/ban', [UserController::class, 'toggleBan']);
+
+    // Contact Messages Inbox
+    Route::get('/messages', [ContactMessageController::class, 'index']);
+    Route::post('/messages/read-all', [ContactMessageController::class, 'markAllRead']);
+    Route::post('/messages/{message}/read', [ContactMessageController::class, 'toggleRead']);
+    Route::post('/messages/{message}/resend', [ContactMessageController::class, 'resend']);
+    Route::delete('/messages/{message}', [ContactMessageController::class, 'destroy']);
+
+    // Dynamic Email & Corporate SMTP Settings
+    Route::get('/email-settings', [EmailSettingController::class, 'show']);
+    Route::put('/email-settings', [EmailSettingController::class, 'update']);
+    Route::post('/email-settings/test', [EmailSettingController::class, 'sendTest']);
 
     // Dashboard
     Route::get('/dashboard', [PostController::class, 'dashboard']);

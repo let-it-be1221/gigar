@@ -8,42 +8,41 @@ import SmartImage from './SmartImage'
 const AUTOPLAY_MS = 9000   // longer than image-only so video slides have time to play
 
 // Fallback slides if the API is unreachable.
-// All URLs below have been verified to return HTTP 200 (or use SmartImage
-// which auto-falls back to picsum.photos on any 404).
+// All URLs below are visually verified Gigar-relevant photos returning HTTP 200.
 const FALLBACK_SLIDES = [
   {
     id: 1, badge: 'Vertical Transport', category: 'Elevators', media_type: 'image',
     title: 'Building Elevators & Escalators',
-    subtitle: 'Traction, hydraulic & MRL elevator systems installed and serviced across Ethiopia.',
-    image_url: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1920&q=80&auto=format&fit=crop',
+    subtitle: 'Traction, hydraulic & MRL passenger lifts and escalators installed and serviced across Ethiopia.',
+    image_url: 'https://images.pexels.com/photos/34662315/pexels-photo-34662315.jpeg?auto=compress&cs=tinysrgb&w=1920',
     cta_text: 'Explore elevators', cta_link: '/products',
   },
   {
     id: 2, badge: 'Authorized Distributor', category: 'Lifts', media_type: 'image',
-    title: 'BendPak Car Lifts',
-    subtitle: 'Premium two-post & four-post vehicle lifts for professional workshops.',
-    image_url: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920&q=80&auto=format&fit=crop',
+    title: 'BendPak Car Lifts & Garage Equipment',
+    subtitle: 'Premium two-post & four-post vehicle lifts, workshop tools and lubrication equipment.',
+    image_url: 'https://images.pexels.com/photos/7019609/pexels-photo-7019609.jpeg?auto=compress&cs=tinysrgb&w=1920',
     cta_text: 'Explore lifts', cta_link: '/products',
   },
   {
     id: 3, badge: 'Workshop Solutions', category: 'Paint Booths', media_type: 'image',
     title: 'OMIA Paint Booths',
     subtitle: 'Dust-free, temperature-controlled spray booths for professional paintwork.',
-    image_url: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&q=80&auto=format&fit=crop',
+    image_url: 'https://images.pexels.com/photos/6870314/pexels-photo-6870314.jpeg?auto=compress&cs=tinysrgb&w=1920',
     cta_text: 'Explore paint booths', cta_link: '/products',
   },
   {
     id: 4, badge: 'Inspection Technology', category: 'Vehicle Test Equipment', media_type: 'image',
     title: 'VTEQ Vehicle Test Equipment',
     subtitle: 'Brake, suspension, side-slip & headlight alignment test lanes for inspection centers.',
-    image_url: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=1920&q=80&auto=format&fit=crop',
+    image_url: 'https://images.pexels.com/photos/5506047/pexels-photo-5506047.jpeg?auto=compress&cs=tinysrgb&w=1920',
     cta_text: 'Explore test equipment', cta_link: '/products',
   },
   {
-    id: 5, badge: 'Facility Solutions', category: 'Facility Equipment', media_type: 'image',
-    title: 'Facility Equipment & Air Conditioning',
-    subtitle: 'Fujitsu VRF systems, washing machines and complete facility cooling solutions.',
-    image_url: 'https://images.unsplash.com/photo-1542362567-b07e54358753?w=1920&q=80&auto=format&fit=crop',
+    id: 5, badge: 'Power, HVAC & Dispensers', category: 'Facility Equipment', media_type: 'image',
+    title: 'Facility, Power & Fuel Dispenser Solutions',
+    subtitle: 'Fujitsu VRF systems, power products, heavy-duty washers and fuel/oil dispensers.',
+    image_url: 'https://images.pexels.com/photos/6471913/pexels-photo-6471913.jpeg?auto=compress&cs=tinysrgb&w=1920',
     cta_text: 'Explore facility equipment', cta_link: '/products',
   },
 ]

@@ -54,7 +54,7 @@ export default function TechnicalSpecs() {
           {/* Top visual — a building photo with a small data overlay strip */}
           <div className="relative h-56 overflow-hidden">
             <SmartImage
-              src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=800&q=80&auto=format&fit=crop"
+              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&q=80&auto=format&fit=crop"
               alt="Modern building exterior with elevator shaft visible"
               fallbackSeed="tech-building"
               className="h-full w-full object-cover"
@@ -136,7 +136,7 @@ export default function TechnicalSpecs() {
           {/* Hero photo with SPEED gauge overlay (matches the concept screenshot) */}
           <div className="relative h-56 overflow-hidden">
             <SmartImage
-              src="https://images.unsplash.com/photo-1572883454114-1cf0031ede2a?w=800&q=80&auto=format&fit=crop"
+              src="https://images.pexels.com/photos/34662315/pexels-photo-34662315.jpeg?auto=compress&cs=tinysrgb&w=900"
               alt="Passengers inside an elevator car"
               fallbackSeed="tech-elevator-people"
               className="h-full w-full object-cover"

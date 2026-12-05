@@ -14,14 +14,18 @@ import { getMediaPath } from '../utils/format'
 // Sample product images (replaceable by the admin via PublicController::products()
 // backend, or by editing this map). Each entry maps a product id → photo URL.
 const PRODUCT_IMAGES = {
-  'building-elevators': 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1200&q=80&auto=format&fit=crop',
-  'building-lifts': 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80&auto=format&fit=crop',
-  'paint-booths': 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80&auto=format&fit=crop',
-  'vehicle-test-equipment': 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=1200&q=80&auto=format&fit=crop',
-  'facility-equipment': 'https://images.unsplash.com/photo-1542362567-b07e54358753?w=1200&q=80&auto=format&fit=crop',
-  'car-lifts': 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=80&auto=format&fit=crop',
-  'gps-speed-limit': 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=1200&q=80&auto=format&fit=crop',
-  'heavy-equipment': 'https://picsum.photos/seed/heavy-equipment/1200/900',
+  'building-elevators': 'https://images.pexels.com/photos/34662315/pexels-photo-34662315.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  'building-lifts': 'https://images.pexels.com/photos/13005094/pexels-photo-13005094.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  'escalators': 'https://images.pexels.com/photos/29027880/pexels-photo-29027880.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  'paint-booths': 'https://images.pexels.com/photos/6870314/pexels-photo-6870314.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  'vehicle-test-equipment': 'https://images.pexels.com/photos/5506047/pexels-photo-5506047.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  'facility-equipment': 'https://images.pexels.com/photos/6471913/pexels-photo-6471913.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  'car-lifts': 'https://images.pexels.com/photos/7019609/pexels-photo-7019609.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  'gps-speed-limit': 'https://images.pexels.com/photos/6044782/pexels-photo-6044782.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  'heavy-equipment': 'https://images.pexels.com/photos/30751525/pexels-photo-30751525.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  'fuel-dispensers': 'https://images.pexels.com/photos/34636185/pexels-photo-34636185.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  'power-products': 'https://images.pexels.com/photos/35596450/pexels-photo-35596450.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  'tools': 'https://images.pexels.com/photos/3855223/pexels-photo-3855223.jpeg?auto=compress&cs=tinysrgb&w=1200',
 }
 
 const FALLBACK_PRODUCTS = [
@@ -90,8 +94,8 @@ export default function Products() {
     <>
       <section className="relative isolate overflow-hidden bg-gigar-navy py-20 text-white lg:py-28">
         <div className="absolute inset-0 -z-10">
-          <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1600&q=80&auto=format&fit=crop" alt="" className="h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
+          <img src="https://images.pexels.com/photos/3855223/pexels-photo-3855223.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/20" />
         </div>
         <div className="container-page relative">
           <AnimatedSection>
@@ -117,7 +121,7 @@ export default function Products() {
               {products.map((p, i) => {
                 const img = p.cover_image
                   ? getMediaPath(p.cover_image)
-                  : (PRODUCT_IMAGES[p.id] || `https://picsum.photos/seed/${p.id}/1200/900`)
+                  : (PRODUCT_IMAGES[p.id] || 'https://images.pexels.com/photos/5506047/pexels-photo-5506047.jpeg?auto=compress&cs=tinysrgb&w=1200')
                 return (
                   <motion.div
                     key={p.id || p.title}

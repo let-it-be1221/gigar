@@ -15,7 +15,7 @@ function SmartImage({ src, alt = '', className = '', fallbackSeed = 'gigar', ...
   const [failed, setFailed] = useState(false)
 
   const finalSrc = failed
-    ? `https://picsum.photos/seed/${encodeURIComponent(fallbackSeed)}/1200/800`
+    ? 'https://images.pexels.com/photos/5506047/pexels-photo-5506047.jpeg?auto=compress&cs=tinysrgb&w=1200'
     : src
 
   return (
