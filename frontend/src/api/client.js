@@ -108,4 +108,17 @@ export const adminApi = {
   updateUser: (id, data) => api.put(`/admin/users/${id}`, data),
   deleteUser: (id) => api.delete(`/admin/users/${id}`),
   toggleBanUser: (id, reason) => api.post(`/admin/users/${id}/ban`, { reason }),
+
+  // Products & Services Catalog
+  listProducts: () => api.get('/admin/products'),
+  createProduct: (data) => api.post('/admin/products', data),
+  updateProduct: (id, data) => api.put(`/admin/products/${id}`, data),
+  deleteProduct: (id) => api.delete(`/admin/products/${id}`),
+  toggleProduct: (id) => api.post(`/admin/products/${id}/toggle`),
+
+  listServices: () => api.get('/admin/services'),
+  createService: (data) => api.post('/admin/services', data),
+  updateService: (id, data) => api.put(`/admin/services/${id}`, data),
+  deleteService: (id) => api.delete(`/admin/services/${id}`),
+  toggleService: (id) => api.post(`/admin/services/${id}/toggle`),
 }

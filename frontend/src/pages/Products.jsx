@@ -9,6 +9,7 @@ import Loader from '../components/Loader'
 import SmartImage from '../components/SmartImage'
 import TechnicalSpecs from '../components/TechnicalSpecs'
 import { publicApi } from '../api/client'
+import { getMediaPath } from '../utils/format'
 
 // Sample product images (replaceable by the admin via PublicController::products()
 // backend, or by editing this map). Each entry maps a product id → photo URL.
@@ -114,7 +115,9 @@ export default function Products() {
           ) : (
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
               {products.map((p, i) => {
-                const img = PRODUCT_IMAGES[p.id] || `https://picsum.photos/seed/${p.id}/1200/900`
+                const img = p.cover_image
+                  ? getMediaPath(p.cover_image)
+                  : (PRODUCT_IMAGES[p.id] || `https://picsum.photos/seed/${p.id}/1200/900`)
                 return (
                   <motion.div
                     key={p.id || p.title}

@@ -8,6 +8,7 @@ import AnimatedSection from '../components/AnimatedSection'
 import SmartImage from '../components/SmartImage'
 import TechnicalSpecs from '../components/TechnicalSpecs'
 import { publicApi } from '../api/client'
+import { getMediaPath } from '../utils/format'
 
 // The 5 product categories shown as a vertical list on the LEFT margin of the
 // page — but ONLY when 'Supplying & Installing Equipments' is the active line.
@@ -137,7 +138,61 @@ const DEFAULT_CUST_STATS = {
   'vehicle-test-equipment': { clients: 9, units: 28 },
 }
 
+const DEFAULT_SERVICES = [
+  {
+    id: 'supplying-and-installing',
+    short_title: 'Supplying & Installing',
+    line: 'Supplying & Installing Equipments',
+    title: 'Equipment Supply & Installation',
+    tagline: 'Importing & commissioning world-class equipment',
+    description: 'Gigar Trading imports and professionally installs a complete portfolio of industrial equipment.',
+    cover_image: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=1200&q=80&auto=format&fit=crop',
+    highlights: [],
+  },
+  {
+    id: 'maintenance-service',
+    short_title: 'Maintenance',
+    line: 'Maintenance Service',
+    title: 'Maintenance Service',
+    tagline: 'Preventive maintenance + emergency call-out',
+    description: MAINTENANCE_DESC,
+    cover_image: MAINTENANCE_IMAGE,
+    highlights: MAINTENANCE_HIGHLIGHTS,
+  },
+  {
+    id: 'technical-consultancy',
+    short_title: 'Technical Consultancy',
+    line: 'Technical Consultancy',
+    title: 'Technical Consultancy',
+    tagline: 'Workshop layout + equipment sizing + cost analysis',
+    description: CONSULTANCY_DESC,
+    cover_image: CONSULTANCY_IMAGE,
+    highlights: CONSULTANCY_HIGHLIGHTS,
+  },
+  {
+    id: 'vehicle-inspection-test',
+    short_title: 'Vehicle Inspection Test',
+    line: 'Vehicle Inspection Test',
+    title: 'Vehicle Inspection Test',
+    tagline: 'Brake · Suspension · Side-slip · Headlight alignment',
+    description: VEHICLE_INSPECTION_DESC,
+    cover_image: VEHICLE_INSPECTION_IMAGE,
+    highlights: VEHICLE_INSPECTION_HIGHLIGHTS,
+  },
+]
+
 export default function Services() {
+  const [services, setServices] = useState(() => {
+    try {
+      const cached = localStorage.getItem('gigar_cached_services')
+      if (cached) {
+        const parsed = JSON.parse(cached)
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed
+      }
+    } catch (_) {}
+    return DEFAULT_SERVICES
+  })
+
   const [products, setProducts] = useState(() => {
     try {
       const cached = localStorage.getItem('gigar_cached_products')
@@ -165,8 +220,17 @@ export default function Services() {
   const [activeCat, setActiveCat]   = useState('building-elevators')
   const location = useLocation()
 
-  // Quietly fetch freshest products & stats in the background without blocking the UI
+  // Quietly fetch freshest services, products & stats in the background
   useEffect(() => {
+    publicApi.services()
+      .then((s) => {
+        if (s.data?.services && Array.isArray(s.data.services) && s.data.services.length > 0) {
+          setServices(s.data.services)
+          try { localStorage.setItem('gigar_cached_services', JSON.stringify(s.data.services)) } catch (_) {}
+        }
+      })
+      .catch(() => {})
+
     publicApi.products()
       .then((p) => {
         if (p.data?.products && Array.isArray(p.data.products) && p.data.products.length > 0) {
@@ -186,19 +250,28 @@ export default function Services() {
       .catch(() => {})
   }, [])
 
+  const serviceTabs = [
+    ...services.map((s) => ({
+      id: s.id,
+      short: s.short_title || s.line || s.title,
+      full: s.line || s.title,
+    })),
+    { id: 'products', short: 'Products', full: 'Products' },
+  ]
+
   // Whenever navigating to /services via navbar or changing routes:
   // always reset to the first service line and first equipment category (unless explicit #hash is given)
   useEffect(() => {
     if (location.hash) {
       const id = location.hash.replace(/^#/, '')
-      if (SERVICE_LINES.some((l) => l.id === id)) {
+      if (serviceTabs.some((l) => l.id === id) || SERVICE_LINES.some((l) => l.id === id)) {
         setActiveLine(id)
         return
       }
     }
     setActiveLine('supplying-and-installing')
     setActiveCat('building-elevators')
-  }, [location.pathname, location.hash])
+  }, [location.pathname, location.hash, services.length])
 
   // Listen for reset events (e.g. clicking the Services navbar item while already on /services)
   useEffect(() => {
@@ -212,10 +285,12 @@ export default function Services() {
   }, [])
 
   const sidebarProducts = products.filter((p) =>
-    SIDEBAR_CATEGORIES.includes(p.id) && p.long_description,
+    p.in_sidebar !== undefined ? p.in_sidebar : (SIDEBAR_CATEGORIES.includes(p.id) && p.long_description),
   )
-  const activeProduct = products.find((p) => p.id === activeCat)
+  const activeProduct = products.find((p) => p.id === activeCat) || sidebarProducts[0] || products[0]
   const cs = activeProduct ? (custStats[activeProduct.id] || { clients: 0, units: 0 }) : { clients: 0, units: 0 }
+  const activeServiceIndex = serviceTabs.findIndex((t) => t.id === activeLine)
+  const activeService = services.find((s) => s.id === activeLine)
 
   return (
     <>
@@ -244,7 +319,7 @@ export default function Services() {
       <section className="sticky top-16 z-30 border-b border-gigar-navy/10 bg-white/95 backdrop-blur lg:top-24 xl:top-28">
         <div className="container-page">
           <div className="flex gap-2 overflow-x-auto py-3 hide-scrollbar">
-            {SERVICE_LINES.map((line, i) => {
+            {serviceTabs.map((line, i) => {
               const isActive = activeLine === line.id
               return (
                 <button
@@ -347,10 +422,14 @@ export default function Services() {
                         <p className="mt-1 text-sm font-semibold text-gigar-navy/60">{activeProduct.tagline}</p>
                       </div>
 
-                      {activeProduct.cover_image && (
+                      {(activeProduct.cover_image || PRODUCT_IMAGES[activeProduct.id]?.image) && (
                         <div className="relative h-72 overflow-hidden rounded-2xl shadow-gigar-glow sm:h-96">
                           <SmartImage
-                            src={activeProduct.cover_image}
+                            src={
+                              activeProduct.cover_image
+                                ? getMediaPath(activeProduct.cover_image)
+                                : PRODUCT_IMAGES[activeProduct.id]?.image
+                            }
                             alt={activeProduct.title}
                             fallbackSeed={activeProduct.id}
                             className="h-full w-full object-cover"
@@ -441,7 +520,8 @@ export default function Services() {
               <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
                   {products.map((p, i) => {
                     const imgMeta = PRODUCT_IMAGES[p.id] || { image: `https://picsum.photos/seed/${p.id}/600/450` }
-                    const img = imgMeta.image || imgMeta
+                    const fallbackImg = imgMeta.image || imgMeta
+                    const img = p.cover_image ? getMediaPath(p.cover_image) : fallbackImg
                     return (
                       <motion.div key={p.id || p.title} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.5, delay: i * 0.06 }} whileHover={{ y: -8 }} className="group flex flex-col overflow-hidden rounded-2xl border border-gigar-navy/10 bg-white shadow-gigar-soft transition-all hover:border-gigar-red/30 hover:shadow-gigar-glow">
                         <div className="relative h-56 overflow-hidden">
@@ -489,56 +569,62 @@ export default function Services() {
             >
               <div className="mb-6 flex items-center gap-4">
                 <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gigar-red text-xl font-extrabold text-white shadow-gigar-glow">
-                  {activeLine === 'maintenance-service' ? '02' : activeLine === 'technical-consultancy' ? '03' : '04'}
+                  {String((activeServiceIndex >= 0 ? activeServiceIndex : 1) + 1).padStart(2, '0')}
                 </span>
                 <div>
                   <span className="text-xs font-bold uppercase tracking-[0.2em] text-gigar-red">
                     Service line
                   </span>
                   <h2 className="font-display text-3xl font-extrabold text-gigar-navy sm:text-4xl">
-                    {activeLine === 'maintenance-service' ? 'Maintenance Service' : activeLine === 'technical-consultancy' ? 'Technical Consultancy' : 'Vehicle Inspection Test'}
+                    {activeService?.title || activeService?.line || (activeLine === 'maintenance-service' ? 'Maintenance Service' : activeLine === 'technical-consultancy' ? 'Technical Consultancy' : 'Vehicle Inspection Test')}
                   </h2>
                 </div>
               </div>
 
-              {/* Cover image — adds visual interest. Each service line has its own image. */}
-              {activeLine === 'maintenance-service' && (
-                <div className="relative mb-6 h-56 overflow-hidden rounded-2xl shadow-gigar-soft">
-                  <SmartImage src={MAINTENANCE_IMAGE} alt="Maintenance service" fallbackSeed="maintenance-service" className="h-full w-full object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-gigar-navy/80 via-transparent to-transparent" />
-                  <div className="absolute bottom-4 left-5">
-                    <div className="font-display text-xl font-bold text-white drop-shadow">Certified technicians, 24/7 support</div>
-                    <div className="text-xs font-semibold text-gigar-gold drop-shadow">Preventive maintenance + emergency call-out</div>
+              {/* Cover image — loaded from services table in DB with static fallback */}
+              {(() => {
+                const fallbackImg =
+                  activeLine === 'maintenance-service' ? MAINTENANCE_IMAGE :
+                  activeLine === 'technical-consultancy' ? CONSULTANCY_IMAGE :
+                  VEHICLE_INSPECTION_IMAGE
+                const coverSrc = activeService?.cover_image
+                  ? getMediaPath(activeService.cover_image)
+                  : fallbackImg
+                const subtitle =
+                  activeService?.tagline ||
+                  (activeLine === 'maintenance-service'
+                    ? 'Preventive maintenance + emergency call-out'
+                    : activeLine === 'technical-consultancy'
+                    ? 'Workshop layout + equipment sizing + cost analysis'
+                    : 'Brake · Suspension · Side-slip · Headlight alignment')
+                const bannerTitle =
+                  activeService?.line || activeService?.title || 'Gigar Service Line'
+
+                return coverSrc ? (
+                  <div className="relative mb-6 h-56 overflow-hidden rounded-2xl shadow-gigar-soft sm:h-72">
+                    <SmartImage src={coverSrc} alt={bannerTitle} fallbackSeed={activeLine} className="h-full w-full object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-gigar-navy/80 via-transparent to-transparent" />
+                    <div className="absolute bottom-4 left-5">
+                      <div className="font-display text-xl font-bold text-white drop-shadow">{bannerTitle}</div>
+                      <div className="text-xs font-semibold text-gigar-gold drop-shadow">{subtitle}</div>
+                    </div>
                   </div>
-                </div>
-              )}
-              {activeLine === 'technical-consultancy' && (
-                <div className="relative mb-6 h-56 overflow-hidden rounded-2xl shadow-gigar-soft">
-                  <SmartImage src={CONSULTANCY_IMAGE} alt="Technical consultancy" fallbackSeed="technical-consultancy" className="h-full w-full object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-gigar-navy/80 via-transparent to-transparent" />
-                  <div className="absolute bottom-4 left-5">
-                    <div className="font-display text-xl font-bold text-white drop-shadow">Engineered from day one</div>
-                    <div className="text-xs font-semibold text-gigar-gold drop-shadow">Workshop layout + equipment sizing + cost analysis</div>
-                  </div>
-                </div>
-              )}
-              {activeLine === 'vehicle-inspection-test' && (
-                <div className="relative mb-6 h-56 overflow-hidden rounded-2xl shadow-gigar-soft">
-                  <SmartImage src={VEHICLE_INSPECTION_IMAGE} alt="Vehicle inspection test" fallbackSeed="vehicle-inspection" className="h-full w-full object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-gigar-navy/80 via-transparent to-transparent" />
-                  <div className="absolute bottom-4 left-5">
-                    <div className="font-display text-xl font-bold text-white drop-shadow">VTEQ test lanes, certified reports</div>
-                    <div className="text-xs font-semibold text-gigar-gold drop-shadow">Brake · Suspension · Side-slip · Headlight alignment</div>
-                  </div>
-                </div>
-              )}
+                ) : null
+              })()}
 
               <p className="text-base leading-relaxed text-gigar-navy/80">
-                {activeLine === 'maintenance-service' ? MAINTENANCE_DESC : activeLine === 'technical-consultancy' ? CONSULTANCY_DESC : VEHICLE_INSPECTION_DESC}
+                {activeService?.description || (activeLine === 'maintenance-service' ? MAINTENANCE_DESC : activeLine === 'technical-consultancy' ? CONSULTANCY_DESC : VEHICLE_INSPECTION_DESC)}
               </p>
 
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                {(activeLine === 'maintenance-service' ? MAINTENANCE_HIGHLIGHTS : activeLine === 'technical-consultancy' ? CONSULTANCY_HIGHLIGHTS : VEHICLE_INSPECTION_HIGHLIGHTS).map((h) => (
+                {(activeService?.highlights?.length
+                  ? activeService.highlights
+                  : (activeLine === 'maintenance-service'
+                    ? MAINTENANCE_HIGHLIGHTS
+                    : activeLine === 'technical-consultancy'
+                    ? CONSULTANCY_HIGHLIGHTS
+                    : VEHICLE_INSPECTION_HIGHLIGHTS)
+                ).map((h) => (
                   <div key={h} className="flex items-start gap-2.5 rounded-xl border border-gigar-navy/10 bg-gigar-mist p-4">
                     <FiCheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-gigar-red" />
                     <span className="text-sm font-medium text-gigar-navy/85">{h}</span>

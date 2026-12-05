@@ -14,6 +14,7 @@ import AnimatedSection from '../components/AnimatedSection'
 import Loader from '../components/Loader'
 import SmartImage from '../components/SmartImage'
 import { publicApi } from '../api/client'
+import { getMediaPath } from '../utils/format'
 
 // ----- About content (also lives on /about — mirrored on home so visitors
 //       see the company story without leaving the home page) -----
@@ -203,7 +204,9 @@ export default function Home() {
           ) : services.length === 0 ? null : (
             <div className="grid gap-6 md:grid-cols-3">
               {services.map((s, i) => {
-                const img = SERVICE_IMAGES[s.id] || `https://picsum.photos/seed/${s.id}/800/600`
+                const img = s.cover_image
+                  ? getMediaPath(s.cover_image)
+                  : (SERVICE_IMAGES[s.id] || `https://picsum.photos/seed/${s.id}/800/600`)
                 return (
                   <motion.div
                     key={s.id || s.title}
@@ -287,6 +290,7 @@ export default function Home() {
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {products.slice(0, 8).map((p, i) => {
                 const imgMeta = PRODUCT_IMAGES[p.id] || { image: `https://picsum.photos/seed/${p.id}/600/450` }
+                const img = p.cover_image ? getMediaPath(p.cover_image) : imgMeta.image
                 const cs = custStats[p.id] || { clients: 0, units: 0 }
                 return (
                   <motion.div
@@ -301,7 +305,7 @@ export default function Home() {
                     {/* Image with hover zoom + overlay */}
                     <div className="relative aspect-[4/3] overflow-hidden">
                       <SmartImage
-                        src={imgMeta.image}
+                        src={img}
                         alt={p.title}
                         fallbackSeed={p.id}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"

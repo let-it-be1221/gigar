@@ -1,7 +1,7 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
-  FiLayout, FiFileText, FiPlus, FiImage, FiBriefcase, FiUsers, FiLogOut, FiExternalLink,
+  FiLayout, FiFileText, FiPlus, FiImage, FiBriefcase, FiPackage, FiUsers, FiLogOut, FiExternalLink,
   FiChevronLeft,
 } from 'react-icons/fi'
 import { useAuth } from '../context/AuthContext'
@@ -12,6 +12,7 @@ const NAV = [
   { to: '/admin/posts/new',  label: 'New Post',   icon: FiPlus },
   { to: '/admin/carousel',   label: 'Carousel',   icon: FiImage },
   { to: '/admin/customers',  label: 'Customers',  icon: FiBriefcase },
+  { to: '/admin/catalog',    label: 'Services & Products', icon: FiPackage },
   { to: '/admin/users',      label: 'Users',      icon: FiUsers, adminOnly: true },
 ]
 

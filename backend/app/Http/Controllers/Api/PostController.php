@@ -148,9 +148,17 @@ class PostController extends Controller
                 ->orWhere('image_url', 'like', "%{$path}%")
                 ->exists();
 
-            if ($inUseByPost || $inUseByCustomer || $inUseByCarousel) {
+            $inUseByProduct = \App\Models\Product::where('cover_image', $path)
+                ->orWhere('cover_image', 'like', "%{$path}%")
+                ->exists();
+
+            $inUseByService = \App\Models\Service::where('cover_image', $path)
+                ->orWhere('cover_image', 'like', "%{$path}%")
+                ->exists();
+
+            if ($inUseByPost || $inUseByCustomer || $inUseByCarousel || $inUseByProduct || $inUseByService) {
                 return response()->json([
-                    'message' => 'File is currently linked to content on your site (posts, customers, or carousel). To delete anyway, add force=true.',
+                    'message' => 'File is currently linked to content on your site (posts, customers, carousel, products, or services). To delete anyway, add force=true.',
                     'in_use'  => true,
                 ], 422);
             }
@@ -186,6 +194,8 @@ class PostController extends Controller
     {
         $carouselCount = \App\Models\CarouselSlide::count();
         $customerCount = \App\Models\Customer::count();
+        $productCount  = \App\Models\Product::count();
+        $serviceCount  = \App\Models\Service::count();
         $userCount     = \App\Models\User::count();
         $activeUsers   = \App\Models\User::where('status', 'active')->count();
 
@@ -196,6 +206,8 @@ class PostController extends Controller
             'featured_posts'   => Post::where('is_featured', true)->count(),
             'carousel_slides'  => $carouselCount,
             'customers'        => $customerCount,
+            'products'         => $productCount,
+            'services'         => $serviceCount,
             'total_users'      => $userCount,
             'active_users'     => $activeUsers,
             'recent_posts'     => Post::latest()->limit(5)->get(['id', 'title', 'status', 'is_featured', 'created_at']),

@@ -13,6 +13,8 @@ class DatabaseSeeder extends Seeder
             CarouselSlideSeeder::class,
             CustomerSeeder::class,
             PostSeeder::class,
+            ProductSeeder::class,
+            ServiceSeeder::class,
         ]);
     }
 }

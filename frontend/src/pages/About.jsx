@@ -10,7 +10,7 @@ const VALUES = [
 ]
 
 const TIMELINE = [
-  { year: '1985', title: 'Founded in Addis Ababa', text: 'Gigar Trading opens its doors, supplying spare parts and basic workshop equipment.' },
+  { year: '1995', title: 'Founded in Addis Ababa', text: 'Gigar Trading opens its doors, supplying spare parts and basic workshop equipment.' },
   { year: '1996', title: 'Brand Partnerships', text: 'Becomes authorized distributor for leading international brands.' },
   { year: '2008', title: 'Technical Center Opens', text: 'Launched our dedicated Technical Center on Ledeta Street for installations and service.' },
   { year: '2018', title: 'Elevator Division', text: 'Expanded into building elevators, escalators and stair lifts.' },
@@ -32,7 +32,7 @@ export default function About() {
               About Us
             </span>
             <h1 className="mt-5 max-w-3xl font-display text-4xl font-extrabold leading-tight sm:text-5xl">
-              Ethiopia's trusted supplier of industrial equipment since 1985
+              Ethiopia's trusted supplier of industrial equipment since 1995
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-white/80">
               Gigar Trading & Technical Center has spent nearly four decades building the trust of
@@ -53,7 +53,7 @@ export default function About() {
             </h2>
             <div className="mt-6 space-y-4 text-base leading-relaxed text-gigar-navy/80">
               <p>
-                Gigar Trading was founded in 1985 E.C. in Addis Ababa with a simple mission: bring
+                Gigar Trading was founded in 1995 E.C. in Addis Ababa with a simple mission: bring
                 high-quality, reliable industrial equipment to Ethiopian businesses. What started
                 as a small spare-parts shop on Ledeta Street has grown into one of the country's
                 most respected suppliers of garage equipment, lifts, escalators, paint booths and
@@ -170,13 +170,11 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.5, delay: i * 0.05 }}
-                className={`relative mb-10 flex gap-6 sm:w-1/2 ${
-                  i % 2 === 0 ? 'sm:pr-12 sm:text-right' : 'sm:ml-auto sm:pl-12'
-                }`}
+                className={`relative mb-10 flex gap-6 sm:w-1/2 ${i % 2 === 0 ? 'sm:pr-12 sm:text-right' : 'sm:ml-auto sm:pl-12'
+                  }`}
               >
-                <div className={`absolute top-2 h-3 w-3 rounded-full bg-gigar-red ring-4 ring-gigar-navy ${
-                  i % 2 === 0 ? 'right-0 sm:-right-1.5' : 'left-0 sm:-left-1.5'
-                }`} />
+                <div className={`absolute top-2 h-3 w-3 rounded-full bg-gigar-red ring-4 ring-gigar-navy ${i % 2 === 0 ? 'right-0 sm:-right-1.5' : 'left-0 sm:-left-1.5'
+                  }`} />
                 <div className="card-soft bg-white/5 p-5 text-left text-white sm:text-inherit">
                   <div className="font-display text-xl font-extrabold text-gigar-gold">{t.year}</div>
                   <h3 className="mt-1 font-display text-lg font-bold text-white">{t.title}</h3>
